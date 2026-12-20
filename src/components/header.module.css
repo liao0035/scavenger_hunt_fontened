@@ -50,7 +50,7 @@
       h1 {
         color: var(--color-primary);
         margin: 0;
-        font-size: clamp(1rem, 6cqi, 2rem);
+        font-size: clamp(1.5rem, 6cqi, 2.25rem);
         font-weight: 400;
         letter-spacing: -0.0625rem;
         line-height: 1;
@@ -59,7 +59,7 @@
       p {
         margin: 0;
         color: var(--color-secondary);
-        font-size: clamp(.2rem, 3cqi, 1rem);
+        font-size: clamp(.9rem, 6cqi, 1.125rem);
         line-height: 1;
       }
     }
@@ -102,7 +102,7 @@
 
   .mobileLogin {
     color: var(--color-primary);
-    font-size: 1rem;
+    font-size: 1.125rem;
   }
 
   .navBar {

@@ -56,7 +56,7 @@
   --font-size-body: clamp(.9rem, 5cqw, 1.2rem);
 
   /* shared icon size: mobile and tablet */
-  --icon-size: 1.25rem;
+  --icon-size: 2rem;
 
 
   /* Fonts */
