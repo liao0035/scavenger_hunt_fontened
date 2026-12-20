@@ -87,8 +87,6 @@ export default function Header() {
           >
             <Icon src={searchIcon} />
           </button>
-
-          <LoginBtn className={`${styles.mobileLogin} ${styles.underline}`} />
         </div>
 
         <nav className={styles.navBar}>

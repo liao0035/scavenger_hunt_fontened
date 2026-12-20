@@ -100,11 +100,6 @@
     }
   }
 
-  .mobileLogin {
-    color: var(--color-primary);
-    font-size: 1.125rem;
-  }
-
   .navBar {
     display: none;
   }
