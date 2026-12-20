@@ -6,14 +6,15 @@ import Icon from "./Icon.jsx";
 import styles from "./SideDrawer.module.css";
 
 /**
- * Panel that slides in from the left. It covers the whole screen, unless
- * `compact` turns it into a side panel.
+ * Panel that slides in from `side` ("left" or "right"). It covers the whole
+ * screen, unless `compact` turns it into a side panel (left only).
  */
 export default function SideDrawer({
   isOpen,
   onClose,
   label,
   compact = false,
+  side = "left",
   children,
 }) {
   const dialogRef = useRef(null);
@@ -56,7 +57,9 @@ export default function SideDrawer({
   return (
     <dialog
       ref={dialogRef}
-      className={`${styles.drawer} ${compact ? styles.compact : ""}`}
+      className={`${styles.drawer} ${compact ? styles.compact : ""} ${
+        side === "right" ? styles.fromRight : ""
+      }`}
       aria-label={label}
       closedby="any"
       onClick={handleClick}

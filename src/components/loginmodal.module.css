@@ -3,7 +3,9 @@
   padding: 2rem;
   border: 1px solid #ccc;
   border-radius: 0.75rem;
-  max-width: min(28rem, 90vw);
+  /* same width and side gap as the delete dialog */
+  box-sizing: border-box;
+  inline-size: min(23.75rem, 100% - 2rem);
 }
 
 .dialog:modal {
@@ -32,4 +34,9 @@
   gap: 1rem;
   align-items: center;
   justify-content: flex-end;
+}
+
+/* Login is a link styled as a button: keep its text colour on hover and focus */
+.actions a:global(.btn) {
+  color: var(--color-text--white);
 }

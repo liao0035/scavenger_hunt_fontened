@@ -7,7 +7,6 @@
   box-sizing: border-box;
   inline-size: 100%;
   min-block-size: 33.625rem;
-  padding: .5rem;
   overflow: clip;
   border-radius: 1.5rem;
   box-shadow: 0 0.25rem 0.25rem #0004;
@@ -23,7 +22,6 @@
     inline-size: 100%;
     block-size: 15.875rem;
     object-fit: cover;
-    border-radius: 1rem 1rem 0 0;
   }
 
   .body {
@@ -32,6 +30,7 @@
     flex-direction: column;
     gap: 0.625rem;
     min-inline-size: 0;
+    padding: 0.75rem;
     overflow-wrap: anywhere;
 
     h2,
@@ -119,21 +118,23 @@
   @container (min-width: 37.5rem) {
     .card {
       flex-direction: row;
-      min-block-size: 18rem;
+      gap: 0;
+      min-block-size: 21rem;
 
+      /* image takes 448 of the 928px card, as in the design */
       .media {
-        flex: 1;
-        max-block-size: 26rem;
+        flex: 0 0 48.3%;
         inline-size: auto;
         min-inline-size: 0;
         block-size: auto;
         /* Keep the row height driven by the card, not the photo */
         contain: size;
-        border-radius: 1rem;
       }
 
       .body {
+        flex: 1;
         gap: 1rem;
+        padding: 1rem;
       }
 
       .description {

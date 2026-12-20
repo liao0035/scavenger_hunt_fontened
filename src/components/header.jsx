@@ -171,6 +171,7 @@ export default function Header() {
         isOpen={openPanel === "search"}
         onClose={closePanel}
         label="Search"
+        side="right"
       >
         <SearchPanelForm
           key={searchKey}

@@ -32,6 +32,7 @@ function AuthProvider(props) {
     } else {
       setIsLogin(false);
       setToken(null);
+      setUser(null);
     }
 
     // setTimeout(() => {
@@ -54,9 +55,11 @@ function AuthProvider(props) {
   }
 
   function logout() {
-    document.cookie = `token=; Max-Age=0`;
+    // same path as setAuth, or the cookie survives a logout on /listing/:id
+    document.cookie = `token=; Max-Age=0; path=/`;
     setToken(null);
     setIsLogin(false);
+    setUser(null);
   }
 
   function getMyLocation() {

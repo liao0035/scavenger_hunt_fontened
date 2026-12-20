@@ -8,11 +8,16 @@ import styles from "./loginmodal.module.css";
 /** Modal telling guests they must log in to view this content */
 export default function LoginModal() {
   const dialogRef = useRef(null);
+  const closeRef = useRef(null);
   const nav = useNavigate();
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (dialog && !dialog.open) dialog.showModal();
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+      // React's autoFocus runs before the dialog opens, so focus Close here
+      closeRef.current.focus();
+    }
   }, []);
 
   return (
@@ -30,7 +35,7 @@ export default function LoginModal() {
         <p>Please log in with Google to view this listing.</p>
         <div className={styles.actions}>
           <LoginBtn className="btn" />
-          <button type="submit" autoFocus>
+          <button type="submit" ref={closeRef}>
             Close
           </button>
         </div>

@@ -12,16 +12,21 @@
   background-color: var(--color-bg);
   overscroll-behavior: contain;
 
-  /* closed position: off screen on the left */
-  translate: -100% 0;
+  /* closed position: off screen, on the left unless .fromRight */
+  --closed-x: -100%;
+  translate: var(--closed-x) 0;
   transition: translate 0.3s ease-out;
 
   &[open]:not([data-closing]) {
     translate: 0 0;
 
     @starting-style {
-      translate: -100% 0;
+      translate: var(--closed-x) 0;
     }
+  }
+
+  &.fromRight {
+    --closed-x: 100%;
   }
 
   &::backdrop {
