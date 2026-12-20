@@ -34,10 +34,10 @@ export default function LoginModal() {
         </h1>
         <p>Please log in with Google to view this listing.</p>
         <div className={styles.actions}>
-          <LoginBtn className="btn" />
-          <button type="submit" ref={closeRef}>
+          <button type="submit" ref={closeRef} className="btn--outline">
             Close
           </button>
+          <LoginBtn className="btn" />
         </div>
       </form>
     </dialog>

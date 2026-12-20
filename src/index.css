@@ -39,7 +39,7 @@
 
   /* shared text size for p, a and buttons */
   --font-size-body: clamp(.9rem, 5cqw, 1.2rem);
-  --font-size-btn: 1.25rem;
+  --font-size-btn: clamp(1.125rem, 5cqi, 1.25rem);
 
   /* shared icon size */
   --icon-size: 2rem;
@@ -222,7 +222,7 @@ button,
   justify-content: center;
   align-items: center;
   gap: 0.25rem;
-  padding: 1rem 0.75rem;
+  padding: .7rem 1rem;
   border: 0;
   border-radius: 1rem;
   background-color: var(--color-primary--light);
@@ -230,6 +230,7 @@ button,
   font-size: var(--font-size-btn);
   font-weight: 700;
   line-height: 1.25;
+  text-transform: capitalize;
 
   &:where(:hover, :focus-visible) {
     border-radius: 3rem;
@@ -239,6 +240,15 @@ button,
 /* links styled as buttons keep their text colour on hover and focus */
 a.btn {
   color: var(--color-btn-text);
+}
+
+/* outline variant: two classes so it wins over `a.btn` */
+button.btn--outline,
+.btn.btn--outline {
+  padding: 0.75rem 0.5rem;
+  border: 0.125rem solid var(--color-primary--light);
+  background-color: var(--color-bg);
+  color: var(--color-primary--light);
 }
 
 /* Clear button of search inputs: replace the browser's blue x */

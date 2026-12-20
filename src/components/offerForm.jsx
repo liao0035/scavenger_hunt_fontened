@@ -1,9 +1,11 @@
 import axios from "axios";
 import styles from "./offerForm.module.css";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 // Context
 import { useAuth } from "../context/auth.context.jsx";
 import { blue } from "@mui/material/colors";
+// icon
+import uploadIcon from "../assets/upload.svg";
 
 /** Offer form component */
 export default function OfferForm() {
@@ -17,6 +19,7 @@ export default function OfferForm() {
   const [files, setFiles] = useState([]);
   const [UploadProgress, setUploadProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     if (location === null) {
@@ -122,10 +125,17 @@ export default function OfferForm() {
           ></textarea>
 
           <div className={styles.btnGroup}>
-            <label htmlFor="image" className="btn">
+            {/* a real button, so keyboard users can open the file picker */}
+            <button
+              type="button"
+              className="btn--outline"
+              onClick={() => fileInputRef.current.click()}
+            >
               Upload image
-            </label>
+              <img src={uploadIcon} alt="" width="21.5" height="19.5" />
+            </button>
             <input
+              ref={fileInputRef}
               type="file"
               name="images"
               id="image"

@@ -1,8 +1,6 @@
 import { NavLink, useNavigate } from "react-router";
 // Context
 import { useAuth } from "../context/auth.context";
-// style
-import styles from "./loginbtn.module.css";
 
 /** Login/logout button component */
 export default function LoginBtn({ className }) {
@@ -32,7 +30,7 @@ export default function LoginBtn({ className }) {
   return (
     <>
       <NavLink
-        className={`${className} ${styles.googleLoginGroup}`}
+        className={`${className}`}
         onClick={isLogin ? handleLogout : handleLogIn}
       >
         {isLogin ? "Logout" : "Login"}
