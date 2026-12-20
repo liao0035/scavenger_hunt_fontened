@@ -8,10 +8,6 @@
     align-items: center;
     justify-content: space-between;
     padding: 1.125rem 1rem;
-
-    @media only screen and (min-width: 37.5rem) {
-      padding-inline: 2rem;
-    }
   }
 
   .brand {
@@ -65,7 +61,13 @@
     }
   }
 
+  /* the icon, not the 2.25rem button around it, sits on the page edge */
+  .menuButton {
+    margin-inline-start: calc((var(--icon-size) - 2.25rem) / 2);
+  }
+
   .mobileActions {
+    margin-inline-end: calc((var(--icon-size) - 2.25rem) / 2);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -109,7 +111,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.625rem;
+    gap: 0.5rem;
   }
 
   .menuLogo {
@@ -129,22 +131,13 @@
     line-height: 2rem;
   }
 
-  /* tablet: larger hamburger and search icons */
-  @media only screen and (min-width: 37.5rem) {
-    .iconButton {
-      --icon-size: 2rem;
-    }
-  }
-
   @media only screen and (min-width: 65rem) {
     padding: 0rem 2rem 0;
-
 
     .container {
       gap: 2rem;
       height: 7rem;
       padding: 0;
-      /* border-block-end: 0.25rem solid var(--color-primary); */
     }
 
     .menuButton,
@@ -166,8 +159,6 @@
       }
 
       .logoText {
-        gap: 0.25rem;
-
         h1 {
           font-size: 2rem;
           line-height: 1.75rem;

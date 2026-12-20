@@ -1,35 +1,27 @@
-/* @import 'tailwindcss'; */
 /* CSS Reset */
 :root {
   color-scheme: light;
 
   --color-text--white: light-dark(#fff, #e0e0e0);
-  --color-text--light: light-dark(#FFF, #f0f0f0);
   --color-text--dark: light-dark(#26211C, #26211C);
   --color-grey: light-dark(#4848488e, #b0b0b08e);
-
 
   /* new color system */
   --color-bg: light-dark(#fdfdfd, #0f1d35);
 
-  --color-input-bg: light-dark(#fff, #696969);
   --color-input-text: light-dark(#3d3d3d, #ffff);
 
   --color-form-bg: light-dark(#fff, #2e3745);
 
   --color-card-bg: light-dark(#0f1d35, #2e3745);
-  --color-card-image-bg: light-dark(#ffff, #696969);
   --color-card-text: light-dark(#f1e8da, #f1e8da);
-
 
   --color-primary: light-dark(#1E2E47, #0f1d35);
   --color-primary--light: light-dark(#354359, #1E2E47);
   --color-primary--dark: light-dark(#05152E, #020a16);
 
-
   /* logo */
   --color-secondary: light-dark(#6D4D1F, #e2d1b6);
-  --color-secondary-logo-hover: light-dark(#f1e8da, #f1e8da);
   /* form-bg, h2 */
   --color-secondary--light: light-dark(#f1e8da, #62543e);
   --color-secondary--dark: light-dark(#8C6A3B, #dcc5a0);
@@ -45,32 +37,21 @@
   --color-backdrop: #00000080;
   --backdrop-blur: 0.5rem;
 
-
-  --transition: .2s;
-  --shadow: light-dark(0 0.25rem 0.75rem #0004, 0 0.25rem 1rem rgba(236, 236, 236, 0.5));
-  --shadow--large: light-dark(0 0.5rem 1.5rem #0004, 0 0.5rem 2rem rgba(208, 208, 208, 0.8));
-  --shadow--subtle: light-dark(0 0.125rem 0.5rem #0002, 0 0.125rem 0.5rem rgba(168, 168, 168, 0.4));
-  --radius: 0.5em;
-
   /* shared text size for p, a and buttons */
   --font-size-body: clamp(.9rem, 5cqw, 1.2rem);
-  --font-size-btn: clamp(1.25rem, 5vw, 1.25rem);
+  --font-size-btn: 1.25rem;
 
-  /* shared icon size: mobile and tablet */
+  /* shared icon size */
   --icon-size: 2rem;
-
+  /* search panel X and search input X */
+  --close-icon-size: 1.25rem;
 
   /* Fonts */
   --font-primary: "Playfair";
   font-family: var(--font-primary), sans-serif;
-  color: var(--color-text-dark);
 
-  /* Standardization */
   --transition: .2s;
   --shadow: 0 0.25rem 0.75rem #0004;
-  --shadow--large: 0 0.5rem 1.5rem #0004;
-  --shadow--subtle: 0 0.125rem 0.5rem #0002;
-  --radius: 0.5em;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -79,10 +60,9 @@
 
 }
 
-/* desktop icon size */
 @media only screen and (min-width: 65rem) {
   :root {
-    --icon-size: 2rem;
+    --close-icon-size: 1.75rem;
   }
 }
 
@@ -149,15 +129,6 @@ h5 {
   font-size: clamp(1.125rem, 5cqi, 1.25rem);
 }
 
-
-
-/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
-ul[role="list"],
-ol[role="list"] {
-  list-style: none;
-}
-
-
 ul,
 li {
   padding: 0;
@@ -194,8 +165,6 @@ a:focus-visible {
 
 textarea,
 input {
-  font-family: inherit;
-  font-size: clamp(1rem, 5cqw, 1.2rem);
   color: var(--color-input-text);
 
   &::placeholder {
@@ -246,33 +215,30 @@ textarea:not([rows]) {
 
 /* This project only */
 
+/* shared button style; modules only add layout or a variant colour */
 button,
 .btn {
-  font-family: inherit;
-  font-size: var(--font-size-btn);
-  line-height: 1.5;
   display: flex;
   justify-content: center;
-  padding-inline: 1rem;
-  padding-block: 0.3rem;
-  background-color: var(--color-primary--light);
-  border: .125rem solid var(--color-primary--light);
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem 0.75rem;
+  border: 0;
   border-radius: 1rem;
-  color: var(--color-text--white);
-
-
-
+  background-color: var(--color-primary--light);
+  color: var(--color-btn-text);
+  font-size: var(--font-size-btn);
+  font-weight: 700;
+  line-height: 1.25;
 
   &:where(:hover, :focus-visible) {
-    border-radius: 1.5rem;
-    color: var(--color-text--white);
+    border-radius: 3rem;
   }
+}
 
-  @media only screen and (min-width:55em) {
-    /* max-width: 80%; */
-  }
-
-
+/* links styled as buttons keep their text colour on hover and focus */
+a.btn {
+  color: var(--color-btn-text);
 }
 
 /* Clear button of search inputs: replace the browser's blue x */
@@ -280,8 +246,10 @@ input[type="search"]::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
   flex-shrink: 0;
-  width: var(--icon-size);
-  height: var(--icon-size);
+  /* no browser margin, so it lines up with the panel's close icon */
+  margin: 0;
+  width: var(--close-icon-size);
+  height: var(--close-icon-size);
   background-color: var(--color-grey);
   mask: url("./assets/close.svg") center / contain no-repeat;
   cursor: pointer;

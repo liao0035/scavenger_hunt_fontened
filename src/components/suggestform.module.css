@@ -25,7 +25,6 @@
 
   &:focus {
     outline: var(--color-accent);
-    border: .1rem solid var(--color-grey);
   }
 
   &:valid {

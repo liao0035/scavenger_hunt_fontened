@@ -31,12 +31,9 @@
 
 .actions {
   display: flex;
-  gap: 1rem;
-  align-items: center;
-  justify-content: flex-end;
+  gap: 0.5rem;
 }
 
-/* Login is a link styled as a button: keep its text colour on hover and focus */
-.actions a:global(.btn) {
-  color: var(--color-text--white);
+.actions > * {
+  flex: 1;
 }

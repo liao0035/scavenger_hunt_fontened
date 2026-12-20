@@ -1,22 +1,3 @@
-.form {
-  /* display: flex;
-  align-items: center;
-  justify-content: center; */
-  /* margin-inline: 2rem; */
-  /* gap: 2rem; */
-
-  /* @media only screen and (min-width:45em) {
-    justify-content: flex-end;
-  } */
-
-}
-
-.img {
-  border-radius: 50%;
-  width: 2.5rem;
-  height: 2.5rem;
-}
-
 /* Underlined field that links to the search page */
 /* element + class so the global link styles do not win */
 a.searchContainer {
@@ -33,33 +14,3 @@ a.searchContainer {
     border-color: var(--color-accent);
   }
 }
-
-/* .cardList {
-
-  margin: 2rem;
-  gap: 1.5rem;
-
-  @media only screen and (min-width:45rem) {
-    display: grid;
-    grid-template-columns: repeat(2, 2fr);
-  }
-
-  @media only screen and (min-width:60rem) {
-    display: grid;
-    grid-template-columns: repeat(2, 2fr);
-  }
-}
-
-.cardItem {
-  display: flex;
-  margin-block-end: 2rem;
-  flex: 1 1 15rem;
-  container-type: inline-size;
-
-  transition: transform 0.3s ease;
-
-  &:where(:hover, :focus-visible) {
-    transform: translateY(-1rem);
-  }
-
-} */

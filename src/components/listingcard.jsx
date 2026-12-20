@@ -55,7 +55,7 @@ export default function ListingCard({ listing }) {
           {isOwner
             ? deleteButton
             : listing.status === "AVAILABLE" && (
-                <Link to={path} className="want">
+                <Link to={path} className="want btn">
                   I want it
                   <img src={addIcon} alt="" width="24" height="24" />
                 </Link>

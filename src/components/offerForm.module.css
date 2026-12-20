@@ -1,6 +1,5 @@
 .formControl {
-    margin: 0 auto;
-    margin-inline: 2rem;
+    margin-inline: 1rem;
     margin-block: 2rem;
     padding: 2rem;
     border-radius: .5rem;
@@ -16,8 +15,12 @@
     }
 
     @media only screen and (min-width: 37.5rem) {
-        /* width excludes the 2rem padding and 2rem margin on each side */
-        width: min(35em, 100% - 8rem);
+        /* width excludes the 2rem padding and 1rem margin on each side */
+        width: min(35em, 100% - 6rem);
+    }
+
+    @media only screen and (min-width: 65rem) {
+        margin-inline: 2rem;
     }
 
 

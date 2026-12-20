@@ -28,7 +28,7 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 0.625rem;
+    gap: 0.5rem;
     min-inline-size: 0;
     padding: 0.75rem;
     overflow-wrap: anywhere;
@@ -77,32 +77,14 @@
   .actions {
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
+    gap: 0.5rem;
     margin-block-start: auto;
   }
 
-  /* Only the card's own buttons: the date picker has buttons of its own */
+  /* above the stretched title link; the date picker has buttons of its own */
   .actions :is(a:global(.want), button[type="submit"], button:global(.danger)) {
-    /* above the stretched title link */
     position: relative;
     z-index: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 1rem 0.75rem;
-    border: 0;
-    border-radius: 1rem;
-    background-color: var(--color-primary--light);
-    color: var(--color-btn-text);
-    font-size: var(--font-size-btn);
-    font-weight: 700;
-    line-height: 1.25;
-
-    &:where(:hover, :focus-visible) {
-      color: var(--color-btn-text);
-      border-radius: 3rem;
-    }
   }
 
   .actions button:global(.danger) {

@@ -43,11 +43,13 @@
 .closeRow {
   display: flex;
   justify-content: flex-end;
-  padding: 1rem 1rem;
+  padding: 1rem;
+
 }
 
 /* element + class so the global button styles do not win */
 button.closeButton {
+  --icon-size: var(--close-icon-size);
   justify-content: center;
   align-items: center;
   width: 2.75rem;
@@ -58,7 +60,7 @@ button.closeButton {
 }
 
 .content {
-  padding: 0.625rem 1rem;
+  padding: 0.5rem 1rem;
 }
 
 /* side panel: narrow, close button on the same row as the logo */

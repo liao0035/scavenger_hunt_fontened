@@ -31,7 +31,7 @@ export default function DeleteDialog({ title, isOpen, onCancel, onConfirm }) {
         <button type="button" className={styles.danger} onClick={onConfirm}>
           Delete
         </button>
-        <button type="button" className={styles.cancel} onClick={onCancel}>
+        <button type="button" onClick={onCancel}>
           Cancel
         </button>
       </div>

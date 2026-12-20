@@ -5,11 +5,8 @@
   margin-block: 1rem 2rem;
   padding-inline: 1rem;
 
-  @media only screen and (min-width: 37.5rem) {
-    padding-inline: 2rem;
-  }
-
   @media only screen and (min-width: 65rem) {
+    padding-inline: 2rem;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
   }
