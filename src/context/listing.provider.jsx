@@ -20,10 +20,13 @@ function ListingProvider({ children }) {
 
   // Search Listing (all, or by query)
   // Public: works for guests too (token is optional)
-  function fetchAllListing() {
+  // pass searchTerm to skip the stored query (state updates are not immediate)
+  function fetchAllListing(searchTerm = query) {
     setLoading(true);
-    fetch(
-      query ? `${BASE_URL}/api/listing/?q=${query}` : `${BASE_URL}/api/listing`,
+    return fetch(
+      searchTerm
+        ? `${BASE_URL}/api/listing/?q=${searchTerm}`
+        : `${BASE_URL}/api/listing`,
       {
         method: "GET",
         headers: {
@@ -135,8 +138,6 @@ function ListingProvider({ children }) {
   // deletes listing, only user == listing owner can delete
   function deleteListing(item) {
     if (!token || !user) return;
-    if (!window.confirm(`Are you sure you want to delete ${item.title}?`))
-      return;
     setLoading(true);
     fetch(`${BASE_URL}/api/listing/${item._id}`, {
       method: "DELETE",

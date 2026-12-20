@@ -41,7 +41,6 @@ export default function ListingId() {
   return (
     <>
       <ul className={styles.cardList}>
-        {" "}
         <li className={styles.cardItem}>
           <ListingCard listing={singleData} />
         </li>

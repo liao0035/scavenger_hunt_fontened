@@ -1,0 +1,25 @@
+.page {
+  padding: 1.5rem 3rem;
+}
+
+.closeRow {
+  display: flex;
+  justify-content: flex-end;
+  /* line the icon up with the right edge of the search field */
+  margin-inline-end: -0.75rem;
+}
+
+/* element + class so the global button styles do not win */
+button.closeButton {
+  justify-content: center;
+  align-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.content {
+  padding-block-start: 1.125rem;
+}

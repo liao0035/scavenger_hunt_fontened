@@ -1,0 +1,108 @@
+.drawer {
+  /* reset the browser's centered dialog box */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: var(--color-bg);
+  overscroll-behavior: contain;
+
+  /* closed position: off screen on the left */
+  translate: -100% 0;
+  transition: translate 0.3s ease-out;
+
+  &[open]:not([data-closing]) {
+    translate: 0 0;
+
+    @starting-style {
+      translate: -100% 0;
+    }
+  }
+
+  &::backdrop {
+    background: transparent;
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.closeRow {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1.25rem 0.25rem 0;
+}
+
+/* element + class so the global button styles do not win */
+button.closeButton {
+  justify-content: center;
+  align-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.content {
+  padding: 0.625rem 1rem;
+}
+
+/* side panel: narrow, close button on the same row as the logo */
+.drawer.compact {
+  width: 80%;
+
+  /* blurred, darkened page behind the panel; fades with the slide */
+  &::backdrop {
+    background-color: transparent;
+    backdrop-filter: blur(0);
+    transition:
+      background-color 0.3s ease-out,
+      backdrop-filter 0.3s ease-out;
+  }
+
+  &[open]:not([data-closing])::backdrop {
+    background-color: var(--color-backdrop);
+    backdrop-filter: blur(var(--backdrop-blur));
+
+    @starting-style {
+      background-color: transparent;
+      backdrop-filter: blur(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::backdrop {
+      transition: none;
+    }
+  }
+
+  .closeRow {
+    position: absolute;
+    inset-block-start: 1.85rem;
+    inset-inline-end: 0.875rem;
+    padding: 0;
+  }
+
+  button.closeButton {
+    --icon-size: 1.5rem;
+  }
+
+  .content {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media only screen and (min-width: 37.5rem) {
+  .drawer.compact {
+    width: 28rem;
+  }
+}

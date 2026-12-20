@@ -1,12 +1,18 @@
 import dayjs from "dayjs";
-import styles from "./listingcard.module.css";
-import { NavLink, useParams } from "react-router-dom";
+import { useState } from "react";
+import "./listingcard.module.css";
+import { Link, useParams } from "react-router-dom";
 // Context
 import { useAuth } from "../context/auth.context";
 import { useListing } from "../context/listing.provider.jsx";
 // Components
 import StateBtn from "./statebtn";
 import SuggestForm from "./suggestform";
+import ListingLayout from "./ListingLayout";
+import DeleteDialog from "./DeleteDialog";
+// Assets
+import addIcon from "../assets/add.svg";
+import trashIcon from "../assets/trash.svg";
 
 /** Component for a single listing card */
 export default function ListingCard({ listing }) {
@@ -14,92 +20,82 @@ export default function ListingCard({ listing }) {
   const { user } = useAuth();
   const { deleteListing } = useListing();
   const { id } = useParams();
+  const [isConfirming, setIsConfirming] = useState(false);
   const isOwner = Boolean(user && listing.owner?._id === user.id);
-  const ownerName = listing.owner?.name || "the seller";
+  const path = `/listing/${listing._id}`;
 
-  let msg;
+  const deleteButton = isOwner && (
+    <button
+      type="button"
+      className="danger"
+      onClick={() => setIsConfirming(true)}
+    >
+      Delete
+      <img src={trashIcon} alt="" width="24" height="24" />
+    </button>
+  );
 
-  // checks to see if listing belongs to buyer or seller
-  isOwner
-    ? (msg = `It is Your list!!!`)
-    : (msg = `This is ${ownerName}'s list.`);
+  const dialog = isOwner && (
+    <DeleteDialog
+      title={listing.title}
+      isOpen={isConfirming}
+      onCancel={() => setIsConfirming(false)}
+      onConfirm={() => {
+        setIsConfirming(false);
+        deleteListing(listing);
+      }}
+    />
+  );
 
-  return !id ? (
-    <NavLink to={`/listing/${listing._id}`}>
-      <div className={styles.card}>
-        <div className={styles.img}>
-          <img src={listing.images[0]} />
-        </div>
-        <div className={styles.cardInfo}>
-          <h2 className={styles.title}>{listing.title}</h2>
-          <p className={styles.cardHeading}>
-            <span>Description:</span> {listing.description}
-          </p>
-          <p className={styles.cardHeading}>
-            <span>Status:</span> {listing.status}
-          </p>
-          <p className={styles.msg}>{msg}</p>
-          {isOwner && (
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                deleteListing(listing);
-              }}
-            >
-              Delete
-            </button>
-          )}
-        </div>
-      </div>
-    </NavLink>
-  ) : (
-    <div className={styles.card}>
-      <img className={styles.img} src={listing.images[0]} />
+  // no id in the URL: the card is part of a list
+  if (!id) {
+    return (
+      <>
+        <ListingLayout listing={listing} isOwner={isOwner} to={path}>
+          {isOwner
+            ? deleteButton
+            : listing.status === "AVAILABLE" && (
+                <Link to={path} className="want">
+                  I want it
+                  <img src={addIcon} alt="" width="24" height="24" />
+                </Link>
+              )}
+        </ListingLayout>
+        {dialog}
+      </>
+    );
+  }
 
-      <div className={styles.cardInfo}>
-        <h2 className={styles.title}>{listing.title}</h2>
-        <p className={styles.cardHeading}>
-          <span>Description:</span> {listing.description}
-        </p>
-        <p className={styles.cardHeading}>
-          <span>Status:</span> {listing.status}
-        </p>
-        <p className={styles.msg}>{msg}</p>
-
-        {listing.status === "SCHEDULED" && (
-          <div className={styles.scheduleBox}>
-            <p>
-              <strong>Pick up Address:</strong> {listing.suggestion.address}
-            </p>
-            <p>
-              <strong>Date:</strong>{" "}
-              {dayjs(listing.suggestion.date).format("YYYY-MM-DD")}
-            </p>
-            <p>
-              <strong>Time:</strong> {listing.suggestion.time}
-            </p>
-          </div>
+  return (
+    <>
+      <ListingLayout
+        listing={listing}
+        isOwner={isOwner}
+        details={
+          listing.status === "SCHEDULED" && (
+            <>
+              <p>
+                <strong>Pick up Address:</strong> {listing.suggestion.address}
+              </p>
+              <p>
+                <strong>Date:</strong>{" "}
+                {dayjs(listing.suggestion.date).format("YYYY-MM-DD")}
+              </p>
+              <p>
+                <strong>Time:</strong> {listing.suggestion.time}
+              </p>
+            </>
+          )
+        }
+      >
+        {listing.status === "INTERESTED" && isOwner ? (
+          <SuggestForm listing={listing} />
+        ) : (
+          <StateBtn listing={listing} />
         )}
-        <div className={styles.btnGroup}>
-          {listing.status === "INTERESTED" && isOwner ? (
-            <SuggestForm listing={listing} />
-          ) : (
-            <StateBtn listing={listing} />
-          )}
-          {isOwner && (
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                deleteListing(listing);
-              }}
-            >
-              Delete
-            </button>
-          )}
-        </div>
-      </div>
-    </div>
+        {deleteButton}
+      </ListingLayout>
+      {dialog}
+    </>
   );
 }

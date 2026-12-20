@@ -1,30 +1,25 @@
+/* mobile: 1 column, tablet: 1 wide card per row, desktop: 3 columns */
 .cardList {
-  margin: 2rem;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-block: 1rem 2rem;
+  padding-inline: 1rem;
 
-  @media only screen and (min-width:45rem) {
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-
+  @media only screen and (min-width: 37.5rem) {
+    gap: 0.625rem;
+    padding-inline: 2rem;
   }
 
-  @media only screen and (min-width:70rem) {
-    grid-template-columns: repeat(2, 1fr);
+  @media only screen and (min-width: 65rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
   }
-
-
 }
 
 .cardItem {
   display: flex;
-  margin-block-end: 2rem;
-  flex: 1 1 15rem;
   container-type: inline-size;
-  transition: transform 0.3s ease;
-
-  &:where(:hover, :focus-visible) {
-    transform: translateY(-1rem);
-  }
 
 }
 

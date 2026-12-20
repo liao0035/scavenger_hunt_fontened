@@ -1,0 +1,144 @@
+/* Mobile and desktop: stacked. Tablet (wide card): image beside the text. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 33.625rem;
+  padding: .5rem;
+  overflow: clip;
+  border-radius: 1.5rem;
+  box-shadow: 0 0.25rem 0.25rem #0004;
+  background-color: var(--color-card-bg);
+  color: var(--color-card-text);
+
+  &:has(.cardLink:focus-visible) {
+    outline: 0.1875rem solid var(--color-secondary);
+    outline-offset: 0.125rem;
+  }
+
+  .media {
+    inline-size: 100%;
+    block-size: 15.875rem;
+    object-fit: cover;
+    border-radius: 1rem 1rem 0 0;
+  }
+
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.625rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+
+    h2,
+    p {
+      margin: 0;
+      line-height: 1.33;
+    }
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  /* The title link covers the whole card */
+  a.cardLink {
+    color: inherit;
+    font-size: inherit;
+    outline: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .description {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .status,
+  .owner,
+  .schedule {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .status {
+    color: var(--color-status);
+  }
+
+  /* Actions sit at the bottom of the card */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin-block-start: auto;
+  }
+
+  /* Only the card's own buttons: the date picker has buttons of its own */
+  .actions :is(a:global(.want), button[type="submit"], button:global(.danger)) {
+    /* above the stretched title link */
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 1rem 0.75rem;
+    border: 0;
+    border-radius: 1rem;
+    background-color: var(--color-primary--light);
+    color: var(--color-btn-text);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+
+    &:where(:hover, :focus-visible) {
+      color: var(--color-btn-text);
+      border-radius: 3rem;
+    }
+  }
+
+  .actions button:global(.danger) {
+    background-color: var(--color-danger);
+
+    &:where(:hover, :focus-visible) {
+      background-color: var(--color-danger--dark);
+    }
+  }
+}
+
+@media only screen and (width < 65rem) {
+  @container (min-width: 37.5rem) {
+    .card {
+      flex-direction: row;
+      min-block-size: 18rem;
+
+      .media {
+        flex: 1;
+        max-block-size: 26rem;
+        inline-size: auto;
+        min-inline-size: 0;
+        block-size: auto;
+        /* Keep the row height driven by the card, not the photo */
+        contain: size;
+        border-radius: 1rem;
+      }
+
+      .body {
+        gap: 1rem;
+      }
+
+      .description {
+        font-size: 1.125rem;
+      }
+    }
+  }
+}

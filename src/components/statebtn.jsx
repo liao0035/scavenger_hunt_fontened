@@ -1,4 +1,5 @@
 import styles from "./statebtn.module.css";
+import addIcon from "../assets/add.svg";
 // Context
 import { useAuth } from "../context/auth.context";
 import { useListing } from "../context/listing.provider.jsx";
@@ -33,7 +34,8 @@ export default function StateBtn({ listing, onActionChange }) {
       case "AVAILABLE":
         return isOwner ? null : (
           <button type="submit" onClick={() => handleClick("INTERESTED")}>
-            I want it.
+            I want it
+            <img src={addIcon} alt="" width="24" height="24" />
           </button>
         );
       case "INTERESTED":

@@ -9,39 +9,36 @@
   color: var(--color-secondary--dark);
   /* background-color: var(--color-secondary--light); */
   border-radius: 1rem;
-  margin: 2rem;
+  margin: 2rem 1rem 1rem;
   padding: 0.5rem;
+
+  @media only screen and (min-width: 37.5rem) {
+    margin-inline: 2rem;
+  }
 }
 
+/* same columns as the home list */
 .cardList {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-block: 1rem 2rem;
+  padding-inline: 1rem;
 
-  margin: 2rem;
-  gap: 1.5rem;
-
-  @media only screen and (min-width:45rem) {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+  @media only screen and (min-width: 37.5rem) {
+    gap: 0.625rem;
+    padding-inline: 2rem;
   }
 
-  @media only screen and (min-width:60rem) {
-    display: grid;
-    grid-template-columns: repeat(2, 2fr);
+  @media only screen and (min-width: 65rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
   }
-
 }
 
 .cardItem {
   display: flex;
-  flex: 1 1 15rem;
   container-type: inline-size;
-  transition: transform 0.3s ease;
-
-  &:where(:hover, :focus-visible) {
-    transform: translateX(-1rem);
-  }
-
 
 }
 

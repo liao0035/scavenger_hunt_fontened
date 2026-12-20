@@ -13,6 +13,7 @@ import ListingId from "./page/listingid.jsx";
 import Mine from "./page/mine.jsx";
 import Offer from "./page/offer.jsx";
 import NotFound from "./page/notfound.jsx";
+import SearchPage from "./page/SearchPage.jsx";
 // component
 import ProtectedRoute from "./components/protectroute.jsx";
 
@@ -48,6 +49,7 @@ createRoot(document.getElementById("root")).render(
               />
               {/* public route */}
               <Route path="login" element={<Login />} />
+              <Route path="search" element={<SearchPage />} />
 
               <Route path="*" element={<NotFound />} />
             </Route>

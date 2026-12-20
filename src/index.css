@@ -1,7 +1,7 @@
 /* @import 'tailwindcss'; */
 /* CSS Reset */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --color-text--white: light-dark(#fff, #e0e0e0);
   --color-text--light: light-dark(#FFF, #f0f0f0);
@@ -22,19 +22,28 @@
   --color-card-text: light-dark(#f1e8da, #f1e8da);
 
 
-  --color-primary: light-dark(#0f1d35, #0f1d35);
+  --color-primary: light-dark(#1E2E47, #0f1d35);
   --color-primary--light: light-dark(#354359, #1E2E47);
   --color-primary--dark: light-dark(#05152E, #020a16);
 
 
   /* logo */
-  --color-secondary: light-dark(#dcc5a0, #e2d1b6);
+  --color-secondary: light-dark(#6D4D1F, #e2d1b6);
   --color-secondary-logo-hover: light-dark(#f1e8da, #f1e8da);
   /* form-bg, h2 */
   --color-secondary--light: light-dark(#f1e8da, #62543e);
-
   --color-secondary--dark: light-dark(#8C6A3B, #dcc5a0);
   --color-accent: light-dark(#6fa35b, #8cb37d);
+
+  /* listing card */
+  --color-status: #8cb37d;
+  --color-btn-text: #e8d6ba;
+  --color-danger: #75292a;
+  --color-danger--dark: #5d1f20;
+
+  /* page behind dialogs and side menu */
+  --color-backdrop: #00000080;
+  --backdrop-blur: 0.5rem;
 
 
   --transition: .2s;
@@ -43,14 +52,16 @@
   --shadow--subtle: light-dark(0 0.125rem 0.5rem #0002, 0 0.125rem 0.5rem rgba(168, 168, 168, 0.4));
   --radius: 0.5em;
 
+  /* shared text size for p, a and buttons */
+  --font-size-body: clamp(.9rem, 5cqw, 1.2rem);
 
-
+  /* shared icon size: mobile and tablet */
+  --icon-size: 1.25rem;
 
 
   /* Fonts */
   --font-primary: "Playfair";
   font-family: var(--font-primary), sans-serif;
-  color-scheme: light dark;
   color: var(--color-text-dark);
 
   /* Standardization */
@@ -60,12 +71,18 @@
   --shadow--subtle: 0 0.125rem 0.5rem #0002;
   --radius: 0.5em;
 
-  color-scheme: light dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+}
+
+/* desktop icon size */
+@media only screen and (min-width: 65rem) {
+  :root {
+    --icon-size: 2rem;
+  }
 }
 
 html {
@@ -112,7 +129,7 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(1.8rem, 5cqi, 2.5rem);
+  font-size: clamp(1.8rem, 5cqi, 2rem);
 }
 
 h2 {
@@ -153,6 +170,11 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text--dark);
   transition: background-color var(--transition), color var(--transition);
+}
+
+p,
+a {
+  font-size: var(--font-size-body);
 }
 
 /* A elements that don't have a class get default styles */
@@ -224,7 +246,7 @@ textarea:not([rows]) {
 button,
 .btn {
   font-family: inherit;
-  font-size: clamp(.9rem, 5cqw, 1rem);
+  font-size: var(--font-size-body);
   line-height: 1.5;
   display: flex;
   justify-content: center;
@@ -239,8 +261,7 @@ button,
 
 
   &:where(:hover, :focus-visible) {
-    background-color: var(--color-primary--dark);
-    border-color: var(--color-primary--dark);
+    border-radius: 1.5rem;
     color: var(--color-text--white);
   }
 
@@ -249,4 +270,16 @@ button,
   }
 
 
+}
+
+/* Clear button of search inputs: replace the browser's blue x */
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  flex-shrink: 0;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  background-color: var(--color-grey);
+  mask: url("./assets/close.svg") center / contain no-repeat;
+  cursor: pointer;
 }

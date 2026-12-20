@@ -1,0 +1,10 @@
+.icon {
+  display: block;
+  flex-shrink: 0;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  background-color: var(--color-primary);
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}

@@ -15,8 +15,9 @@
         color: var(--color-secondary--dark);
     }
 
-    @media only screen and (min-width:55em) {
-        width: min(35em, 100%);
+    @media only screen and (min-width: 37.5rem) {
+        /* width excludes the 2rem padding and 2rem margin on each side */
+        width: min(35em, 100% - 8rem);
     }
 
 
@@ -61,7 +62,7 @@
     flex-direction: column;
     gap: .5rem;
 
-    @media only screen and (min-width:55em) {
+    @media only screen and (min-width: 37.5rem) {
         flex-direction: row;
         justify-content: flex-end;
 

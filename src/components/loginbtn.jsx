@@ -1,8 +1,6 @@
 import { NavLink, useNavigate } from "react-router";
 // Context
 import { useAuth } from "../context/auth.context";
-// icon
-import { AiFillGoogleCircle } from "react-icons/ai";
 // style
 import styles from "./loginbtn.module.css";
 
@@ -37,14 +35,7 @@ export default function LoginBtn({ className }) {
         className={`${className} ${styles.googleLoginGroup}`}
         onClick={isLogin ? handleLogout : handleLogIn}
       >
-        {isLogin ? (
-          "Logout"
-        ) : (
-          <>
-            {" "}
-            <AiFillGoogleCircle className={styles.googleIcon} /> Login
-          </>
-        )}
+        {isLogin ? "Logout" : "Login"}
       </NavLink>
     </>
   );

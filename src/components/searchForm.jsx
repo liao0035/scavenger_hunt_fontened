@@ -1,14 +1,16 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import styles from "./searchForm.module.css";
 // Context
 import { useListing } from "../context/listing.provider.jsx";
 import { useAuth } from "../context/auth.context";
+import Icon from "./Icon.jsx";
 // icon
-import { FiSearch } from "react-icons/fi";
+import searchIcon from "../assets/searchSmall.svg";
 
-/** Search form component */
+/** Header search field: goes to the search page */
 export default function SearchForm() {
-  const { fetchAllListing, updateQuery } = useListing();
+  const { fetchAllListing } = useListing();
   const { user } = useAuth();
 
   // load listings for everyone (guests included); refetch when login state changes
@@ -16,35 +18,10 @@ export default function SearchForm() {
     fetchAllListing();
   }, [user]);
 
-  function handleChange(ev) {
-    updateQuery(ev.target.value); //updates what the user is typing on change
-  }
-
-  function handleSubmit(ev) {
-    ev.preventDefault();
-    fetchAllListing(); // handles fetch when user submits form
-  }
-
   return (
-    <>
-      <form onSubmit={handleSubmit}>
-        {/* <h2>{user?.name}</h2> */}
-
-        <label htmlFor="search" className={styles.searchContainer}>
-          {" "}
-          <input
-            id="search"
-            type="text"
-            name="search"
-            onChange={handleChange}
-            className={styles.input}
-            placeholder="Search"
-          />
-          <button type="submit" className={styles.searchButton}>
-            <FiSearch fill="none" />
-          </button>
-        </label>
-      </form>
-    </>
+    <Link to="/search" className={styles.searchContainer}>
+      <Icon src={searchIcon} />
+      Search
+    </Link>
   );
 }

@@ -1,139 +1,215 @@
+/* Mobile and tablet first; the desktop layout starts at 65rem */
 .nav {
-  gap: 2rem;
-  background-color: var(--color-primary);
+  background-color: var(--color-bg);
   container-type: inline-size;
-  outline: solid 0.1rem var(--color-secondary--light);
-
-
-  &.loggedOut {
-    @media only screen and (min-width: 45em) {
-      padding-block: 1.5rem;
-    }
-  }
+  border-block-end: 0.125rem solid var(--color-primary);
 
   .container {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
     align-items: center;
-    justify-content: center;
-    padding-block-start: 1rem;
-    container-type: inline-size;
+    justify-content: space-between;
+    padding: 1.125rem 1rem;
 
-
-    @media only screen and (min-width: 65em) {
-      flex-direction: row;
-      padding-block: unset;
-      justify-content: space-between;
-
+    @media only screen and (min-width: 37.5rem) {
+      padding-inline: 2rem;
     }
-
   }
 
-  div.logo {
+  .brand {
     display: flex;
-    flex-direction: column;
     align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* element + class so the global button styles do not win */
+  button.iconButton {
     justify-content: center;
-    color: var(--color-secondary);
+    align-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    background: none;
+    border: none;
+  }
 
+  .logoContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 
-    &:hover {
-      color: var(--color-secondary-logo-hover);
+    .logo {
+      display: none;
+    }
 
+    .logoText {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      white-space: nowrap;
+
+      h1 {
+        color: var(--color-primary);
+        margin: 0;
+        font-size: clamp(1rem, 6cqi, 2rem);
+        font-weight: 400;
+        letter-spacing: -0.0625rem;
+        line-height: 1;
+      }
+
+      p {
+        margin: 0;
+        color: var(--color-secondary);
+        font-size: clamp(.2rem, 3cqi, 1rem);
+        line-height: 1;
+      }
     }
   }
 
-  img.logo:hover {
-    transform: scale(1.25);
+  .mobileActions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
-  h1.logo {
-    margin: 0;
-    white-space: nowrap;
+  /* rounded underline slides in from the left and leaves to the right */
+  .underline {
+    position: relative;
 
-  }
-
-  p.logo {
-    margin: 0;
-    font-size: clamp(.8rem, 6cqw, 1rem);
-    white-space: nowrap;
-
-
-    @media only screen and (min-width:45em) {
-      text-align: center;
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: var(--underline-inset-x, 0);
+      bottom: var(--underline-inset-y, 0);
+      height: 0.1rem;
+      border-radius: 1rem;
+      background-color: currentColor;
+      scale: 0 1;
+      transform-origin: right;
+      transition: scale 0.3s ease-out;
     }
+
+    &:where(:hover, :focus-visible, :active)::after {
+      scale: 1 1;
+      transform-origin: left;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::after {
+        transition: none;
+      }
+    }
+  }
+
+  .mobileLogin {
+    color: var(--color-primary);
+    font-size: 1rem;
   }
 
   .navBar {
-    width: 100%;
-
-    @media only screen and (min-width:65rem) {
-      width: auto;
-
-    }
-
+    display: none;
   }
 
-  .link {
-    color: var(--color-secondary);
-    padding-block: .8rem;
-    padding-inline: clamp(0.6rem, 2cqi, 1.2rem);
+  /* side menu: 60px rows */
+  .menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+
+  .menuLogo {
+    display: flex;
+
+    &:hover img {
+      scale: 1.3;
+    }
+  }
+
+  .menuLink {
+    --underline-inset-y: 0.5625rem;
     display: block;
-    text-align: center;
-    font-size: clamp(1rem, 2cqw, 1.35rem);
-    white-space: nowrap;
+    padding-block: 0.875rem;
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
 
-    &:where(:hover, :focus-visible) {
-      background-color: var(--color-secondary--light);
-      color: var(--color-accent);
-
-    }
-
-    @media only screen and (min-width:45rem) {
-      padding-block: 2.5rem;
+  /* tablet: larger hamburger and search icons */
+  @media only screen and (min-width: 37.5rem) {
+    .iconButton {
+      --icon-size: 2rem;
     }
   }
 
-  .linkGroup {
-    @media only screen and (min-width: 45em) {
+  @media only screen and (min-width: 65rem) {
+    padding: 0rem 2rem 0;
+    /* border-block-end: none; */
+
+    .container {
+      gap: 2rem;
+      height: 7rem;
+      padding: 0;
+      /* border-block-end: 0.25rem solid var(--color-primary); */
+    }
+
+    .menuButton,
+    .mobileActions {
+      display: none;
+    }
+
+    .brand {
+      flex-shrink: 0;
+    }
+
+    .logoContainer {
+      gap: 0.25rem;
+
+      .logo {
+        display: block;
+        width: 3.8125rem;
+        height: auto;
+      }
+
+      .logoText {
+        gap: 0.25rem;
+
+        h1 {
+          font-size: 2rem;
+          line-height: 1.75rem;
+        }
+
+        p {
+          line-height: 1.75rem;
+        }
+      }
+    }
+
+    .navBar {
+      display: block;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .linkGroup {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-      gap: .5rem;
+      gap: clamp(1rem, 1.9cqi, 1.625rem);
+    }
+
+    /* the search field gives up space first on narrower desktops */
+    .search {
+      flex: 0 1 22rem;
+      min-width: 0;
+    }
+
+    .link {
+      --underline-inset-y: 0.375rem;
+      display: block;
+      padding-block: var(--underline-inset-y);
+      color: var(--color-primary);
+      white-space: nowrap;
     }
   }
-
-  .liGroup {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: .5rem;
-
-  }
-
-  .img {
-    border-radius: 50%;
-    width: 2rem;
-    height: 2rem;
-
-  }
-
-  .search {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-  }
-
-
-  @media only screen and (min-width: 45em) {
-    padding-inline: 2rem;
-
-    img.logo {
-      width: 50%;
-      height: 50%;
-    }
-  }
-
 }
