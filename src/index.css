@@ -168,6 +168,8 @@ body {
   min-height: 100vh;
   margin: 0;
   background-color: var(--color-bg);
+  /* paper-like grain over the background colour */
+  background-image: url("./assets/noise.svg");
   color: var(--color-text--dark);
   transition: background-color var(--transition), color var(--transition);
 }

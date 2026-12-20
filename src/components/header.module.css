@@ -1,6 +1,5 @@
 /* Mobile and tablet first; the desktop layout starts at 65rem */
 .nav {
-  background-color: var(--color-bg);
   container-type: inline-size;
   border-block-end: 0.125rem solid var(--color-primary);
 
