@@ -21,7 +21,7 @@
   border: none;
   outline: none;
   background: transparent;
-  font-size: 1.25rem;
+  font-size: var(--font-size-btn);
 
   &:focus::placeholder {
     color: transparent;
@@ -31,7 +31,7 @@
 /* smaller text while typing */
 .field:is(:focus-within, :has(.input:not(:placeholder-shown))) {
   .input {
-    font-size: 1rem;
+    font-size: var(--font-size-btn);
   }
 }
 
@@ -40,12 +40,12 @@ button.resultsButton {
   align-items: center;
   gap: 0.625rem;
   width: 100%;
-  padding: 1rem 0.75rem;
+  padding: 1rem 0.5rem;
   border: none;
   border-radius: 0;
   background-color: var(--color-card-bg);
   color: var(--color-card-text);
-  font-size: 1rem;
+  font-size: var(--font-size-btn);
   font-weight: 700;
   overflow-wrap: anywhere;
   transition: border-radius 0.3s ease-out;
@@ -61,7 +61,7 @@ button.resultsButton {
   }
 
   .input {
-    font-size: 1rem;
+    font-size: var(--font-size-body);
   }
 
   button.resultsButton {

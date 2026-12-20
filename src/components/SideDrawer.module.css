@@ -43,7 +43,7 @@
 .closeRow {
   display: flex;
   justify-content: flex-end;
-  padding: 1.25rem 0.25rem 0;
+  padding: 1rem 1rem;
 }
 
 /* element + class so the global button styles do not win */

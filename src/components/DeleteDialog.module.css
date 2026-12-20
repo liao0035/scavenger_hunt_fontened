@@ -27,7 +27,7 @@
 
   .text {
     margin: 0 0 1rem;
-    font-size: 1rem;
+    font-size: var(--font-size-body);
     font-weight: 700;
   }
 
@@ -43,7 +43,7 @@
     border: 0;
     border-radius: 1rem;
     color: var(--color-btn-text);
-    font-size: 1rem;
+    font-size: var(--font-size-btn);
     font-weight: 700;
     line-height: 1.25;
 

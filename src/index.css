@@ -54,6 +54,7 @@
 
   /* shared text size for p, a and buttons */
   --font-size-body: clamp(.9rem, 5cqw, 1.2rem);
+  --font-size-btn: clamp(1.25rem, 5vw, 1.25rem);
 
   /* shared icon size: mobile and tablet */
   --icon-size: 2rem;
@@ -248,7 +249,7 @@ textarea:not([rows]) {
 button,
 .btn {
   font-family: inherit;
-  font-size: var(--font-size-body);
+  font-size: var(--font-size-btn);
   line-height: 1.5;
   display: flex;
   justify-content: center;

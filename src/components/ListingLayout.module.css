@@ -95,7 +95,7 @@
     border-radius: 1rem;
     background-color: var(--color-primary--light);
     color: var(--color-btn-text);
-    font-size: 1rem;
+    font-size: var(--font-size-btn);
     font-weight: 700;
     line-height: 1.25;
 
