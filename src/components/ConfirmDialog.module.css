@@ -1,29 +1,14 @@
-/* box, colors and backdrop come from the global .modal / .modal--danger */
+/* box, title, button row and backdrop come from the global .modal classes */
 .dialog {
   text-align: center;
-
-  .title {
-    margin: 0 0 1.5rem;
-    font-size: 1.5rem;
-    overflow-wrap: anywhere;
-  }
 
   .accent {
     color: var(--danger-bg);
   }
 
+  /* the content block is 16px from the button row in the design (12px gap + 4px) */
   .text {
-    margin: 0 0 1rem;
-    font-size: var(--font-size-body);
-    font-weight: 700;
-  }
+    padding-block-end: 0.25rem;
 
-  .actions {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  button {
-    flex: 1;
   }
 }

@@ -1,4 +1,4 @@
-/* box, colors and backdrop come from the global .modal / .modal--login */
+/* box, title, button row and backdrop come from the global .modal classes */
 .dialog {
   margin: auto;
 }
@@ -10,23 +10,4 @@
 .dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.title {
-  font-size: 1.5rem;
-}
-
-.actions {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.actions > * {
-  flex: 1;
 }

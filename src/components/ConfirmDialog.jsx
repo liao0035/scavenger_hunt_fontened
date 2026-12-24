@@ -26,11 +26,11 @@ export default function ConfirmDialog({
       closedby="any"
       onClose={onCancel}
     >
-      <h2 id={headingId} className={styles.title}>
+      <h2 id={headingId} className="modal__title">
         <span className={styles.accent}>{accent}</span> {title}
       </h2>
-      <p className={styles.text}>{text}</p>
-      <div className={styles.actions}>
+      <p className={`modal__text ${styles.text}`}>{text}</p>
+      <div className="modal__actions">
         <button type="button" className="btn--danger" onClick={onConfirm}>
           {confirmLabel}
         </button>

@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from "react";
 import { useAuth } from "../context/auth.context.jsx";
 // icon
 import uploadIcon from "../assets/upload.svg";
+import closeIcon from "../assets/close.svg";
 import ButtonIcon from "./ButtonIcon";
 
 /** Offer form component */
@@ -30,6 +31,13 @@ export default function OfferForm() {
   const handleFileChange = (ev) => {
     const listingFiles = Array.from(ev.target.files); //takes each file and puts it into an array
     setFiles(listingFiles);
+    // clear the input, so the same file can be chosen again after it was removed
+    ev.target.value = "";
+  };
+
+  // removes one attached image (by position: two files can have the same name)
+  const handleRemoveFile = (index) => {
+    setFiles(files.filter((_, idx) => idx !== index));
   };
 
   const handleSubmit = async (ev) => {
@@ -83,7 +91,7 @@ export default function OfferForm() {
   return (
     <>
       <div className={styles.formControl}>
-        <h2>Create new Listing</h2>
+        <h2>Create New Listing</h2>
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.fields}>
             <div className={styles.field}>
@@ -160,12 +168,21 @@ export default function OfferForm() {
           </div>
 
           {files.length > 0 && (
-            <ul>
+            <ul className={styles.fileList}>
               {files.map((file, idx) => (
-                <li key={idx}>
+                <li key={`${file.name}-${idx}`} className={styles.fileItem}>
                   <strong className={styles.fileName}>
                     {file.name} is attached
                   </strong>
+                  <button
+                    type="button"
+                    className={styles.removeButton}
+                    aria-label={`Remove ${file.name}`}
+                    onClick={() => handleRemoveFile(idx)}
+                    disabled={isUploading}
+                  >
+                    <ButtonIcon src={closeIcon} />
+                  </button>
                 </li>
               ))}
             </ul>

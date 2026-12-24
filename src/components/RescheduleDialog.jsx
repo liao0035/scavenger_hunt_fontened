@@ -39,38 +39,40 @@ export default function RescheduleDialog({
       closedby="any"
       onClose={onCancel}
     >
-      <form onSubmit={handleSubmit}>
-        <h2 id={headingId} className={styles.title}>
+      <form onSubmit={handleSubmit} className="modal__stack">
+        <h2 id={headingId} className="modal__title">
           Reschedule
         </h2>
-        <dl className={styles.details}>
-          <div>
-            <dt>Address: </dt>
-            <dd>{address}</dd>
-          </div>
-          <div>
-            <dt>Date: </dt>
-            <dd>{date}</dd>
-          </div>
-          <div>
-            <dt>Time: </dt>
-            <dd>{time}</dd>
-          </div>
-        </dl>
-        <label htmlFor={reasonId} className={styles.field}>
-          Reason for reschedule*
-          <textarea
-            id={reasonId}
-            className={styles.reason}
-            value={reason}
-            onChange={(ev) => setReason(ev.target.value)}
-            maxLength="100"
-            rows="4"
-            placeholder="Explain why the suggested pickup time does not work for you"
-            required
-          />
-        </label>
-        <div className={styles.actions}>
+        <div className={styles.content}>
+          <dl className={styles.details}>
+            <div>
+              <dt>Address: </dt>
+              <dd>{address}</dd>
+            </div>
+            <div>
+              <dt>Date: </dt>
+              <dd>{date}</dd>
+            </div>
+            <div>
+              <dt>Time: </dt>
+              <dd>{time}</dd>
+            </div>
+          </dl>
+          <label htmlFor={reasonId} className={styles.field}>
+            Reason for reschedule*
+            <textarea
+              id={reasonId}
+              className={styles.reason}
+              value={reason}
+              onChange={(ev) => setReason(ev.target.value)}
+              maxLength="100"
+              rows="4"
+              placeholder="Explain why the suggested pickup time does not work for you"
+              required
+            />
+          </label>
+        </div>
+        <div className="modal__actions">
           <button type="submit">
             Send
             <ButtonIcon src={sendIcon} />

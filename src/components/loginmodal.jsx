@@ -28,12 +28,14 @@ export default function LoginModal() {
       aria-labelledby="login-modal-title"
       onClose={() => nav("/")} // Esc / close button / click outside -> back home
     >
-      <form method="dialog" className={styles.content}>
-        <h1 id="login-modal-title" className={styles.title}>
+      <form method="dialog" className="modal__stack">
+        <h1 id="login-modal-title" className="modal__title">
           Login required
         </h1>
-        <p>Please log in with Google to view this listing.</p>
-        <div className={styles.actions}>
+        <p className="modal__text">
+          Please log in with Google to view this listing.
+        </p>
+        <div className="modal__actions">
           <button type="submit" ref={closeRef} className="btn--outline">
             Close
           </button>

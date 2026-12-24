@@ -25,7 +25,7 @@ export default function ScheduleDialog({
       closedby="any"
       onClose={onEdit}
     >
-      <h2 id={headingId} className={styles.title}>
+      <h2 id={headingId} className="modal__title">
         Pickup Schedule
       </h2>
       <dl className={styles.details}>
@@ -42,7 +42,7 @@ export default function ScheduleDialog({
           <dd>{time}</dd>
         </div>
       </dl>
-      <div className={styles.actions}>
+      <div className="modal__actions">
         <button type="button" className="btn--outline" onClick={onEdit}>
           Edit
         </button>

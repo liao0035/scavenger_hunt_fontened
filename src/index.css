@@ -415,6 +415,43 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
+/* the blocks of a modal (title, content, button row) are 12px apart;
+   `modal__stack` does the same for a form that wraps them.
+   [open] keeps the dialog hidden while it is closed. */
+.modal[open],
+.modal__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal__title {
+  margin: 0;
+  /* Figma size/xl: 24px, 28px on desktop */
+  font-size: var(--size-xl);
+  font-weight: 700;
+  /* first letter of every word in capitals, e.g. "Login Required" */
+  text-transform: capitalize;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.modal__text {
+  margin: 0;
+  font-size: var(--font-size-body);
+}
+
+/* button row: equal width buttons with the Figma "shadow/button" */
+.modal__actions {
+  display: flex;
+  gap: 0.5rem;
+
+  > * {
+    flex: 1;
+    box-shadow: var(--shadow-button);
+  }
+}
+
 /* danger: delete confirm, no border */
 .modal--danger {
   --modal-bg: var(--color-modalDanger--bg);

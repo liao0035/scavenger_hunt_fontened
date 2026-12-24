@@ -3,7 +3,7 @@
   box-sizing: border-box;
   margin-inline: 1rem;
   margin-block: 2rem;
-  padding: 1.5rem 1.25rem;
+  padding: 2.25rem 1.25rem;
   border-radius: var(--radius-form);
   box-shadow: var(--shadow);
   container-type: inline-size;
@@ -18,12 +18,13 @@
     text-transform: capitalize;
   }
 
-  @media (width >= 37.5rem) {
+  @media (width >=37.5rem) {
     /* 755px in the design; the margin on each side stays outside the box */
     inline-size: min(47.1875rem, 100% - 2rem);
+    padding: 2.25rem 2.75rem;
   }
 
-  @media (width >= 65rem) {
+  @media (width >=65rem) {
     margin-inline: 2rem;
     inline-size: min(47.1875rem, 100% - 4rem);
   }
@@ -82,7 +83,7 @@ input.input {
   min-block-size: 8rem;
   resize: vertical;
 
-  @media (width >= 37.5rem) {
+  @media (width >=37.5rem) {
     min-block-size: 10.5rem;
   }
 }
@@ -90,24 +91,51 @@ input.input {
 /* mobile: the two buttons share the row; wider: they sit on the right */
 .btnGroup {
   display: flex;
-  gap: 1rem;
+  gap: 0.25rem;
+  flex-direction: column;
 
-  button {
+  /* button {
     flex: 1;
-  }
+  } */
 
-  @media (width >= 37.5rem) {
+  @media (width >=37.5rem) {
     justify-content: flex-end;
+    gap: 0.25rem;
+    flex-direction: row;
 
-    button {
-      flex: none;
-    }
+
   }
+}
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.fileItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .fileName {
   font-weight: 500;
   color: var(--input-text);
+  overflow-wrap: anywhere;
+}
+
+/* small icon-only button: it replaces the filled global button look */
+.removeButton {
+  flex: none;
+  padding: 0.25rem;
+  background: none;
+  color: var(--color-form--text);
+
+  &:hover:not(:disabled) {
+    background-color: var(--button-outline-bg-hover);
+  }
 }
 
 .hiddenInput {
