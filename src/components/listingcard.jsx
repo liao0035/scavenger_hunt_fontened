@@ -23,8 +23,8 @@ import ButtonIcon from "./ButtonIcon";
 // statuses in which the pickup schedule is worth showing
 const SCHEDULE_STATUSES = ["SCHEDULED", "RESCHEDULED", "AGREED", "FLUSHED"];
 
-/** Component for a single listing card */
-export default function ListingCard({ listing }) {
+/** Component for a single listing card; `variant="summary"` is the home page card */
+export default function ListingCard({ listing, variant }) {
   const { user } = useAuth();
   const { deleteListing, fetchListingById } = useListing();
   const { id } = useParams();
@@ -110,6 +110,37 @@ export default function ListingCard({ listing }) {
     </>
   );
 
+  // buttons of a card in a list (the home page and "my listings")
+  const listActions = showsActionsInList ? (
+    // answer the request right from the list; Schedule opens the form on the detail page
+    <StateBtn
+      listing={listing}
+      onSchedule={() => nav(path, { state: { openSchedule: true } })}
+    />
+  ) : isOwner ? (
+    deleteButton
+  ) : (
+    listing.status === "AVAILABLE" &&
+    !listing.declined && (
+      <Link to={path} className="want btn">
+        I want it
+        <ButtonIcon src={add} />
+      </Link>
+    )
+  );
+
+  // home page: no status text, note or schedule; the whole card is a link
+  if (variant === "summary") {
+    return (
+      <>
+        <ListingLayout listing={listing} to={path} isSummary>
+          {listActions}
+        </ListingLayout>
+        {dialog}
+      </>
+    );
+  }
+
   // no id in the URL: the card is part of a list
   if (!id) {
     return (
@@ -121,23 +152,7 @@ export default function ListingCard({ listing }) {
           details={listing.status === "SCHEDULED" && isBuyer && details}
           to={path}
         >
-          {showsActionsInList ? (
-            // answer the request right from the list; Schedule opens the form on the detail page
-            <StateBtn
-              listing={listing}
-              onSchedule={() => nav(path, { state: { openSchedule: true } })}
-            />
-          ) : isOwner ? (
-            deleteButton
-          ) : (
-            listing.status === "AVAILABLE" &&
-            !listing.declined && (
-              <Link to={path} className="want btn">
-                I want it
-                <ButtonIcon src={add} />
-              </Link>
-            )
-          )}
+          {listActions}
         </ListingLayout>
         {dialog}
       </>

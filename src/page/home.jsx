@@ -20,7 +20,7 @@ export default function Home() {
         <ul className={styles.cardList}>
           {availableData.map((item) => (
             <li key={item._id} className={styles.cardItem}>
-              <ListingCard key={item._id} listing={item} />
+              <ListingCard key={item._id} listing={item} variant="summary" />
             </li>
           ))}
         </ul>

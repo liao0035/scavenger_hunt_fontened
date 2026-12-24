@@ -8,6 +8,7 @@ import { useListing } from "../context/listing.provider";
 import ListingCard from "../components/listingcard";
 import { getGroupLabel, sortGroups } from "../util/listingStatus";
 import Loader from "../components/loader";
+import RevealList from "../components/RevealList";
 
 export default function Mine() {
   const { loading, fetchMineListing, myListingList } = useListing();
@@ -29,13 +30,13 @@ export default function Mine() {
         {sortGroups(Object.entries(myListingList)).map(([groupKey, listings]) => (
           <Fragment key={groupKey}>
             <h3 className={styles.statusGroup}>{getGroupLabel(groupKey)}</h3>
-            <ul className={styles.cardList}>
+            <RevealList className={styles.cardList}>
               {listings.map((listing) => (
                 <li key={listing._id} className={styles.cardItem}>
                   <ListingCard listing={listing} />
                 </li>
               ))}
-            </ul>
+            </RevealList>
           </Fragment>
         ))}
       </section>
