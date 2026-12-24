@@ -1,7 +1,7 @@
 /* Mobile and tablet first; the desktop layout starts at 65rem */
 .nav {
   container-type: inline-size;
-  border-block-end: 0.125rem solid var(--color-primary);
+  border-block-end: 0.125rem solid var(--color-header--border);
 
   .container {
     display: flex;
@@ -44,9 +44,9 @@
       white-space: nowrap;
 
       h1 {
-        color: var(--color-primary);
+        color: var(--logo-header);
         margin: 0;
-        font-size: clamp(1.5rem, 6cqi, 2.25rem);
+        font-size: clamp(1.5rem, 7vw, 2.25rem);
         font-weight: 400;
         letter-spacing: -0.0625rem;
         line-height: 1;
@@ -54,8 +54,8 @@
 
       p {
         margin: 0;
-        color: var(--color-secondary);
-        font-size: clamp(.9rem, 6cqi, 1.125rem);
+        color: var(--logo-sub-header);
+        font-size: clamp(.75rem, 4vw, 1.125rem);
         line-height: 1;
       }
     }
@@ -83,7 +83,7 @@
       inset-inline: var(--underline-inset-x, 0);
       bottom: var(--underline-inset-y, 0);
       height: 0.1rem;
-      border-radius: 1rem;
+      border-radius: var(--radius-md);
       background-color: currentColor;
       scale: 0 1;
       transform-origin: right;
@@ -126,12 +126,12 @@
     --underline-inset-y: 0.5625rem;
     display: block;
     padding-block: 0.875rem;
-    color: var(--color-primary);
+    color: var(--color-header--text);
     font-size: var(--font-size-btn);
     line-height: 2rem;
   }
 
-  @media only screen and (min-width: 65rem) {
+  @media (width >= 65rem) {
     padding: 0rem 2rem 0;
 
     .container {
@@ -193,7 +193,7 @@
       --underline-inset-y: 0.375rem;
       display: block;
       padding-block: var(--underline-inset-y);
-      color: var(--color-primary);
+      color: var(--color-header--text);
       white-space: nowrap;
     }
   }

@@ -3,9 +3,9 @@ import styles from "./offerForm.module.css";
 import { useState, useEffect, useRef } from "react";
 // Context
 import { useAuth } from "../context/auth.context.jsx";
-import { blue } from "@mui/material/colors";
 // icon
 import uploadIcon from "../assets/upload.svg";
+import ButtonIcon from "./ButtonIcon";
 
 /** Offer form component */
 export default function OfferForm() {
@@ -85,44 +85,53 @@ export default function OfferForm() {
       <div className={styles.formControl}>
         <h2>Create new Listing</h2>
         <form className={styles.form} onSubmit={handleSubmit}>
-          <label className={styles.label} htmlFor="title">
-            Name:
-          </label>
-          <input
-            required
-            minLength={3}
-            maxLength={255}
-            type="text"
-            name="title"
-            id="title"
-            value={data.title}
-            onChange={(ev) =>
-              // sets the data for title into our state variable
-              // it spreads the already existing data and only overrides the title with whatever the user is typing
-              setData({
-                ...data,
-                title: ev.target.value,
-              })
-            }
-          />
-          {/* as the user types in the input, we set the value of the specific input in setData */}
-          <label className={styles.label} htmlFor="description">
-            Description:
-          </label>
-          <textarea
-            required
-            minLength={3}
-            maxLength={255}
-            name="description"
-            id="description"
-            value={data.description}
-            onChange={(ev) =>
-              setData({
-                ...data,
-                description: ev.target.value,
-              })
-            }
-          ></textarea>
+          <div className={styles.fields}>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="title">
+                Name:
+              </label>
+              <input
+                required
+                minLength={3}
+                maxLength={255}
+                type="text"
+                name="title"
+                id="title"
+                className={styles.input}
+                value={data.title}
+                onChange={(ev) =>
+                  // sets the data for title into our state variable
+                  // it spreads the already existing data and only overrides the title with whatever the user is typing
+                  setData({
+                    ...data,
+                    title: ev.target.value,
+                  })
+                }
+              />
+            </div>
+            {/* as the user types in the input, we set the value of the specific input in setData */}
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="description">
+                Description:
+              </label>
+              <textarea
+                required
+                minLength={3}
+                maxLength={255}
+                name="description"
+                id="description"
+                rows={4}
+                className={`${styles.input} ${styles.textarea}`}
+                value={data.description}
+                onChange={(ev) =>
+                  setData({
+                    ...data,
+                    description: ev.target.value,
+                  })
+                }
+              ></textarea>
+            </div>
+          </div>
 
           <div className={styles.btnGroup}>
             {/* a real button, so keyboard users can open the file picker */}
@@ -132,7 +141,7 @@ export default function OfferForm() {
               onClick={() => fileInputRef.current.click()}
             >
               Upload image
-              <img src={uploadIcon} alt="" width="21.5" height="19.5" />
+              <ButtonIcon src={uploadIcon} />
             </button>
             <input
               ref={fileInputRef}
@@ -164,7 +173,7 @@ export default function OfferForm() {
 
           {isUploading && (
             <>
-              <div style={{ color: blue[500] }}>
+              <div className={styles.progress}>
                 uploading: {UploadProgress}%
               </div>
               <progress

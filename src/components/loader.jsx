@@ -6,7 +6,7 @@ export default function Loader() {
   return (
     <main>
       <div className={styles.container}>
-        <PacmanLoader color="#372e2d" />
+        <PacmanLoader color="var(--color-loader)" />
       </div>
     </main>
   );

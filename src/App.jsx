@@ -1,8 +1,16 @@
+import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./components/header";
+import { useAuth } from "./context/auth.context";
 
 function App() {
   const { pathname } = useLocation();
+  const { hasLoggedOut, clearLoggedOut } = useAuth();
+
+  // back on the home page after a logout: the redirect is done
+  useEffect(() => {
+    if (hasLoggedOut && pathname === "/") clearLoggedOut();
+  }, [hasLoggedOut, pathname]);
 
   return (
     <>

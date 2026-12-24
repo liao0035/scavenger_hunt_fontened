@@ -1,11 +1,12 @@
 import styles from "./mine.module.css";
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 // provider
 import { useAuth } from "../context/auth.context";
 import { useListing } from "../context/listing.provider";
 
 // component
 import ListingCard from "../components/listingcard";
+import { getGroupLabel, sortGroups } from "../util/listingStatus";
 import Loader from "../components/loader";
 
 export default function Mine() {
@@ -16,30 +17,26 @@ export default function Mine() {
     fetchMineListing();
   }, [token]);
 
-  useEffect(() => {
-    console.log("myListingList：", myListingList);
-  }, [myListingList]);
-
   return (
     <>
       <section>
-        <h2 className={styles.h2}>{user.name}'s Listings</h2>
+        <h2 className={styles.h2}>Your Listings</h2>
         {loading && <Loader />}
         {!loading && Object.entries(myListingList).length === 0 && (
           <h3 className={styles.msg}>You have no listing!</h3>
         )}
 
-        {Object.entries(myListingList).map(([status, listings]) => (
-          <>
-            <h3 className={styles.statusGroup}>{status}</h3>
-            <ul key={status} className={styles.cardList}>
+        {sortGroups(Object.entries(myListingList)).map(([groupKey, listings]) => (
+          <Fragment key={groupKey}>
+            <h3 className={styles.statusGroup}>{getGroupLabel(groupKey)}</h3>
+            <ul className={styles.cardList}>
               {listings.map((listing) => (
-                <li className={styles.cardItem}>
-                  <ListingCard key={listing.id} listing={listing} />
+                <li key={listing._id} className={styles.cardItem}>
+                  <ListingCard listing={listing} />
                 </li>
               ))}
             </ul>
-          </>
+          </Fragment>
         ))}
       </section>
     </>

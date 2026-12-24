@@ -4,16 +4,21 @@ import styles from "./ListingLayout.module.css";
 /**
  * Card layout shared by the lists and the detail page.
  * `to` turns the whole card into a link; `children` are the action buttons.
+ * `details` (schedule info) can be folded into a "Detail" accordion with `isCollapsible`.
+ * `note` is an optional second line under the status.
+ * `showOwner` adds "It is <name>’s List" (only for a visitor opening an available listing).
+ * `statusText` is already worded for the viewer (see getStatusLabel).
  */
 export default function ListingLayout({
   listing,
-  isOwner,
+  showOwner,
+  statusText,
+  note,
   to,
   details,
+  isCollapsible,
   children,
 }) {
-  const status =
-    listing.status.charAt(0) + listing.status.slice(1).toLowerCase();
   const ownerName = listing.owner?.name || "the seller";
 
   return (
@@ -24,21 +29,40 @@ export default function ListingLayout({
         alt={to ? "" : listing.title}
       />
       <div className={styles.body}>
-        <h2 className={styles.title}>
-          {to ? (
-            <Link to={to} className={styles.cardLink}>
-              {listing.title}
-            </Link>
-          ) : (
-            listing.title
+        <div className={styles.text}>
+          <h2>
+            {to ? (
+              <Link to={to} className={styles.cardLink}>
+                {listing.title}
+              </Link>
+            ) : (
+              listing.title
+            )}
+          </h2>
+          <p
+            className={`${styles.description} ${to ? styles.clamp : ""}`}
+          >
+            {listing.description}
+          </p>
+          <p className={styles.status}>{statusText}</p>
+          {note && <p className={styles.note}>{note}</p>}
+          {showOwner && (
+            <p className={styles.owner}>It is {ownerName}’s List</p>
           )}
-        </h2>
-        <p className={styles.description}>{listing.description}</p>
-        <p className={styles.status}>{status}</p>
-        <p className={styles.owner}>
-          {isOwner ? "It is Your List" : `It is ${ownerName}’s List`}
-        </p>
-        {details && <div className={styles.schedule}>{details}</div>}
+        </div>
+        {details &&
+          (isCollapsible ? (
+            <details className={styles.accordion}>
+              <summary>Detail</summary>
+              <div className={`${styles.accordionBody} ${styles.schedule}`}>
+                {details}
+              </div>
+            </details>
+          ) : (
+            <div className={`${styles.schedule} ${styles.scheduleLine}`}>
+              {details}
+            </div>
+          ))}
         <div className={styles.actions}>{children}</div>
       </div>
     </article>

@@ -9,7 +9,7 @@
   margin: 0;
   padding: 0;
   border: none;
-  background-color: var(--color-bg);
+  background-color: var(--bg-default);
   overscroll-behavior: contain;
 
   /* closed position: off screen, on the left unless .fromRight */
@@ -77,7 +77,7 @@ button.closeButton {
   }
 
   &[open]:not([data-closing])::backdrop {
-    background-color: var(--color-backdrop);
+    background-color: var(--bg-overlay);
     backdrop-filter: blur(var(--backdrop-blur));
 
     @starting-style {
@@ -108,7 +108,7 @@ button.closeButton {
   }
 }
 
-@media only screen and (min-width: 37.5rem) {
+@media (width >= 37.5rem) {
   .drawer.compact {
     width: 28rem;
   }

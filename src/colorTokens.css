@@ -1,0 +1,164 @@
+/*
+ * Design tokens synced from the Figma variables.
+ * This file is the ONLY place a color value is written: primitives (palette),
+ * radius primitives and the typography scale. Semantic names (purpose -> palette) live in index.css.
+ * Naming: Figma "navy/500" => --navy-500, "size/lg" => --size-lg.
+ */
+
+:root {
+  /* ===== Primitives: raw palette ===== */
+
+  --navy-50: #e9eaed;
+  --navy-100: #b9bec6;
+  --navy-200: #989faa;
+  --navy-300: #687384;
+  --navy-400: #4b586c;
+  --navy-500: #354359;
+  --navy-600: #2e3745;
+  --navy-700: #1e2e47;
+  --navy-800: #0f1d35;
+  --navy-900: #05152e;
+  --navy-950: #020a16;
+
+  --tan-50: #fdfbf8;
+  --tan-100: #f8f2ea;
+  --tan-200: #f4ecdf;
+  --tan-300: #f0e4d1;
+  --tan-400: #eddec8;
+  --tan-500: #e8d6ba;
+  --tan-600: #d3c3a9;
+  --tan-700: #a59884;
+  --tan-800: #807666;
+  --tan-900: #615a4e;
+
+  --brown-50: #f4f0eb;
+  --brown-100: #dbd1c2;
+  --brown-200: #cabaa5;
+  --brown-300: #b29b7c;
+  --brown-400: #a38862;
+  --brown-500: #8c6a3b;
+  --brown-600: #7f6036;
+  --brown-700: #634b2a;
+  --brown-800: #4d3a20;
+  --brown-900: #3b2d19;
+
+  --green-50: #f4f7f2;
+  --green-100: #dbe7d7;
+  --green-200: #cadcc3;
+  --green-300: #b2cca8;
+  --green-400: #a3c297;
+  --green-500: #8cb37d;
+  --green-600: #7fa372;
+  --green-700: #637f59;
+  --green-800: #4d6245;
+  --green-900: #3b4b35;
+
+  --red-100: #c26c6e;
+  --red-200: #75292a;
+  --red-300: #5d1f20;
+
+  --neutral-0: #ffffff;
+  --neutral-50: #fdfdfd;
+  --neutral-100: #f0f0f0;
+  --neutral-200: #e0e0e0;
+  --neutral-600: #696969;
+  --neutral-700: #3d3d3d;
+  --neutral-300-alpha: #b0b0b099;
+  --neutral-700-alpha: #48484899;
+  --neutral-900-alpha: #99999999;
+
+  /* radius: Figma Primitives "radius/*" */
+  --radius-none: 0;
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-full: 999px;
+}
+
+/* ===== Typography: Figma "Typography" collection ===== */
+/* Mobile(1.125) is the base; Desktop(1.25) applies from 65rem, like the rest of the app */
+
+:root {
+  /* font sizes */
+  --size-xs: 0.75rem;
+  /* 12 */
+  --size-sm: 0.875rem;
+  /* 14 */
+  --size-base: 1rem;
+  /* 16 */
+  --size-lg: 1.25rem;
+  /* 20 */
+  --size-xl: 1.5625rem;
+  /* 25 */
+  --size-2xl: 1.75rem;
+  /* 28 */
+  --size-3xl: 2rem;
+  /* 32 */
+  --size-4xl: 2.25rem;
+  /* 40 */
+  --size-5xl: 3rem;
+  /* 52 */
+
+  /* line heights */
+  --line-height-xs: 0.75rem;
+  /* 12 */
+  --line-height-sm: 1.25rem;
+  /* 20 */
+  --line-height-md: 1.375rem;
+  /* 22 */
+  --line-height-lg: 1.625rem;
+  /* 26 */
+  --line-height-xl: 1.75rem;
+  /* 28 */
+  --line-height-2xl: 1.875rem;
+  /* 30 */
+
+  /* logo (suffix "-size": --logo-sub-header is already the logo color above) */
+  --logo-h1-size: 1.5rem;
+  /* 24 */
+  --logo-sub-header-size: 0.75rem;
+  /* 12 */
+}
+
+@media (width >=65rem) {
+  :root {
+    --size-xs: 0.875rem;
+    /* 14 */
+    --size-sm: 1rem;
+    /* 16 */
+    --size-base: 1.125rem;
+    /* 18 */
+    --size-lg: 1.5rem;
+    /* 24 */
+    --size-xl: 1.75rem;
+    /* 28 */
+    --size-2xl: 2rem;
+    /* 32 */
+    --size-3xl: 2.25rem;
+    /* 36 */
+    --size-4xl: 2.75rem;
+    /* 44 */
+    --size-5xl: 3.5rem;
+    /* 56 */
+
+    --line-height-xs: 1rem;
+    /* 16 */
+    --line-height-sm: 1.25rem;
+    /* 20 */
+    --line-height-md: 1.375rem;
+    /* 22 */
+    --line-height-lg: 1.75rem;
+    /* 28 */
+    --line-height-xl: 2rem;
+    /* 32 */
+    --line-height-2xl: 2.5rem;
+    /* 40 */
+
+    --logo-h1-size: 2.25rem;
+    /* 36 */
+    --logo-sub-header-size: 1.125rem;
+    /* 18 */
+  }
+}

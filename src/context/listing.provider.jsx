@@ -1,5 +1,6 @@
 import { createContext, useContext, useState } from "react";
 import { useAuth } from "./auth.context.jsx";
+import { getGroupKey } from "../util/listingStatus.js";
 
 const ListingContext = createContext();
 
@@ -80,16 +81,22 @@ function ListingProvider({ children }) {
   }
 
   // Fetch listing  by id
+  // the thrown error keeps the HTTP status so the page can tell "gone" (404) apart
   function fetchListingById(id) {
     if (!token) return;
     setLoading(true);
-    fetch(`${BASE_URL}/api/listing/${id}`, {
+    setError(null);
+    return fetch(`${BASE_URL}/api/listing/${id}`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
     })
       .then((res) => {
-        if (!res.ok) throw new Error("Fetch request failed.");
+        if (!res.ok) {
+          const err = new Error("Fetch request failed.");
+          err.status = res.status;
+          throw err;
+        }
         return res.json();
       })
       .then((res) => {
@@ -103,10 +110,12 @@ function ListingProvider({ children }) {
   }
 
   // Fetch for buyer/seller flow
+  // action: INTERESTED, SUGGEST, RESET, AGREE, FLUSH, DECLINE, RESCHEDULE
   function sendPostData(id, formData, action) {
     if (!token) return;
     setLoading(true);
-    fetch(`${BASE_URL}/api/listing/${id}/${action}`, {
+    setError(null);
+    return fetch(`${BASE_URL}/api/listing/${id}/${action}`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -120,7 +129,10 @@ function ListingProvider({ children }) {
       .then((res) => {
         setLoading(false);
         setSingleData(res.data);
+        // the detail page, "mine" and the home list may all show this listing
         fetchListingById(id);
+        fetchMineListing();
+        fetchAllListing();
         return res;
       })
       .catch((err) => {
@@ -139,7 +151,7 @@ function ListingProvider({ children }) {
   function deleteListing(item) {
     if (!token || !user) return;
     setLoading(true);
-    fetch(`${BASE_URL}/api/listing/${item._id}`, {
+    return fetch(`${BASE_URL}/api/listing/${item._id}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -161,10 +173,11 @@ function ListingProvider({ children }) {
   // Creates section for my listing page
   function createSections(arr) {
     let section = arr.reduce((existing, listing) => {
-      if (listing.status in existing) {
-        existing[listing.status].push(listing);
+      const key = getGroupKey(listing);
+      if (key in existing) {
+        existing[key].push(listing);
       } else {
-        existing[listing.status] = [listing];
+        existing[key] = [listing];
       }
       return existing;
     }, {});

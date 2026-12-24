@@ -10,8 +10,14 @@
   gap: 0.75rem;
   /* padding-inline: 1rem; */
   padding-block-end: 1rem;
-  border-block-end: 0.0625rem solid var(--color-input-text);
+  border-block-end: 0.0625rem solid var(--input-text);
+
+  /* the input has no outline of its own: the underline shows the focus */
+  &:focus-within {
+    border-block-end-color: var(--input-focus);
+  }
 }
+
 
 .input {
   flex: 1;
@@ -23,6 +29,11 @@
   outline: none;
   background: transparent;
   font-size: var(--font-size-btn);
+
+  /* the global text-field focus outline would win over `outline: none` above */
+  &:focus-visible {
+    outline: none;
+  }
 
   &:focus::placeholder {
     color: transparent;
@@ -44,8 +55,8 @@ button.resultsButton {
   padding: 1rem 0.5rem;
   border: none;
   border-radius: 0;
-  background-color: var(--color-card-bg);
-  color: var(--color-card-text);
+  background-color: var(--card-bg);
+  color: var(--card-text-primary);
   font-size: var(--font-size-btn);
   font-weight: 700;
   line-height: 1.1;
@@ -57,7 +68,7 @@ button.resultsButton {
   }
 }
 
-@media only screen and (min-width: 65rem) {
+@media (width >= 65rem) {
   .field {
     gap: 1.5rem;
   }

@@ -1,0 +1,95 @@
+/* Shared by the "Pickup Schedule" and "Reschedule" dialogs */
+.dialog {
+  .title {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .details {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0 0 1.5rem;
+    font-size: var(--font-size-body);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .details dt {
+    display: inline;
+  }
+
+  .details dd {
+    display: inline;
+    margin: 0;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-block-end: 1.5rem;
+    color: var(--input-warning);
+    font-weight: 700;
+  }
+
+  .reason {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 6rem;
+    padding: 0.5rem;
+    border: 0.0625rem solid var(--input-outline);
+    border-radius: var(--radius-input);
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    font: inherit;
+    font-weight: 400;
+    resize: vertical;
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .actions button {
+    flex: 1;
+  }
+
+  /* Reschedule only, from the Figma "modal" (193:6677).
+     Title, label and button are Playfair; the pickup details and the typed
+     reason are Pochaevsk (a single weight, 400, so nothing is bold there). */
+  &.reschedule {
+    .title {
+      margin-block-end: 0.625rem;
+    }
+
+    .details {
+      gap: 0;
+      margin-block-end: 0.5rem;
+      font-family: var(--font-secondary), var(--font-primary), serif;
+      font-size: var(--size-base);
+      font-weight: 400;
+    }
+
+    .field {
+      gap: 0.25rem;
+      margin-block-end: 0.625rem;
+      color: var(--input-warning);
+      font-size: var(--size-base);
+      font-weight: 500;
+    }
+
+    .reason {
+      min-block-size: 4rem;
+      padding: 0.25rem 0.5rem;
+      font-family: var(--font-secondary), var(--font-primary), serif;
+      font-size: var(--size-base);
+    }
+
+    /* Figma "shadow/button"; the colors come from the global button style */
+    .actions button {
+      box-shadow: var(--shadow-button);
+    }
+  }
+}

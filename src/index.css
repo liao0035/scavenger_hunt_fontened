@@ -2,43 +2,100 @@
 :root {
   color-scheme: light;
 
-  --color-text--white: light-dark(#fff, #e0e0e0);
-  --color-text--dark: light-dark(#26211C, #26211C);
-  --color-grey: light-dark(#4848488e, #b0b0b08e);
+  /* ===== Semantic colors: purpose -> palette (colorTokens.css) =====
+     Figma names first, then project-specific names written as
+     --color-<where>--<role>. No color value is written in this file. */
 
-  /* new color system */
-  --color-bg: light-dark(#fdfdfd, #0f1d35);
+  /* background */
+  --bg-default: var(--neutral-50);
+  --bg-overlay: var(--neutral-900-alpha);
 
-  --color-input-text: light-dark(#3d3d3d, #ffff);
+  /* input (Figma) */
+  --input-bg: var(--neutral-0);
+  --input-text: var(--navy-600);
+  --input-outline: var(--navy-400);
+  --input-label: var(--tan-400);
+  --input-placeholder: var(--navy-400);
+  --input-warning: var(--red-200);
+  --input-focus: var(--green-400);
 
-  --color-form-bg: light-dark(#fff, #2e3745);
+  /* card (Figma) */
+  --card-bg: var(--navy-800);
+  --card-text-primary: var(--tan-100);
+  --card-text-secondary: var(--navy-100);
+  --card-accent: var(--green-400);
 
-  --color-card-bg: light-dark(#0f1d35, #2e3745);
-  --color-card-text: light-dark(#f1e8da, #f1e8da);
+  /* button (Figma "Button" component set) */
+  --button-primary-bg: var(--navy-400);
+  --button-primary-text: var(--tan-200);
+  --button-primary-bg-hover: var(--navy-600);
+  --button-secondary-bg: var(--tan-200);
+  --button-secondary-text: var(--navy-400);
+  --button-secondary-bg-hover: var(--tan-400);
+  --button-outline-bg: var(--neutral-0);
+  --button-outline-border: var(--navy-400);
+  --button-outline-text: var(--navy-600);
+  --button-outline-bg-hover: var(--navy-50);
+  --danger-bg: var(--red-200);
+  --danger-bg-hover: var(--red-300);
+  --danger-text: var(--neutral-0);
 
-  --color-primary: light-dark(#1E2E47, #0f1d35);
-  --color-primary--light: light-dark(#354359, #1E2E47);
-  --color-primary--dark: light-dark(#05152E, #020a16);
+  /* the three Figma modal types (Modal component set) */
+  --color-modal--text: var(--navy-600);
+  --color-modalDanger--bg: var(--tan-100);
+  --color-modalDefault--bg: var(--navy-50);
+  --color-modalDefault--border: var(--navy-300);
+  --color-modalLogin--bg: var(--neutral-0);
+  --color-modalLogin--border: var(--navy-300);
 
-  /* logo */
-  --color-secondary: light-dark(#6D4D1F, #e2d1b6);
-  /* form-bg, h2 */
-  --color-secondary--light: light-dark(#f1e8da, #62543e);
-  --color-secondary--dark: light-dark(#8C6A3B, #dcc5a0);
-  --color-accent: light-dark(#6fa35b, #8cb37d);
+  /* page text and links */
+  --color-body--text: var(--neutral-700);
+  --color-link: var(--brown-700);
+  --color-link--hover: var(--green-500);
+  --color-heading: var(--brown-500);
+
+  /* header and icons */
+  --color-header--text: var(--navy-700);
+  --color-header--border: var(--navy-700);
+  --logo-header: var(--navy-700);
+  --logo-sub-header: var(--brown-700);
+  --color-icon: var(--navy-700);
+
+  /* loading animation */
+  --color-loader: var(--brown-800);
+
+  /* mine page */
+  --color-statusGroup--header: var(--tan-900);
 
   /* listing card */
-  --color-status: #8cb37d;
-  --color-btn-text: #e8d6ba;
-  --color-danger: #75292a;
-  --color-danger--dark: #5d1f20;
+  --color-card--divider: var(--navy-50);
+  --color-card--focus: var(--brown-700);
 
-  /* page behind dialogs and side menu */
-  --color-backdrop: #00000080;
+  /* form fields */
+  --color-field--border-hover: var(--green-500);
+  --color-searchEntry--focus: var(--green-500);
+  --color-searchClear--icon: var(--navy-200);
+  --color-form--text: var(--navy-400);
+  --color-inputFilled--bg: var(--tan-200);
+  --color-inputFilled--text: var(--navy-500);
+
+  /* ===== Shape and effects ===== */
+
+  /* Figma Semantic radius: purpose -> radius primitive */
+  --radius-button-control: var(--radius-sm);
+  --radius-input: var(--radius-xs);
+  --radius-form: var(--radius-sm);
+  --radius-card: var(--radius-lg);
+  --radius-modal: var(--radius-lg);
+
+  --shadow: -0.125rem 0.25rem 0.75rem var(--neutral-700-alpha);
+  /* Figma "shadow/button" */
+  --shadow-button: 0 0.25rem 0.25rem var(--neutral-300-alpha);
   --backdrop-blur: 0.5rem;
 
-  /* shared text size for p, a and buttons */
+  /* shared text size for p and a */
   --font-size-body: clamp(.9rem, 5cqw, 1.2rem);
+  /* search panel only: the search form keeps its own sizes */
   --font-size-btn: clamp(1.125rem, 5cqi, 1.25rem);
 
   /* shared icon size */
@@ -48,19 +105,19 @@
 
   /* Fonts */
   --font-primary: "Playfair";
+  /* only the Reschedule dialog's content */
+  --font-secondary: "Pochaevsk";
   font-family: var(--font-primary), sans-serif;
 
   --transition: .2s;
-  --shadow: 0 0.25rem 0.75rem #0004;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
 }
 
-@media only screen and (min-width: 65rem) {
+@media (width >=65rem) {
   :root {
     --close-icon-size: 1.75rem;
   }
@@ -110,24 +167,24 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(1.8rem, 5cqi, 2rem);
+  font-size: clamp(var(--size-2xl), 5cqi, var(--size-5xl));
 }
 
 h2 {
-  font-size: clamp(1.602rem, 5cqi, 2rem);
+  font-size: clamp(var(--size-xl), 5cqi, var(--size-2xl));
 }
 
 h3 {
-  font-size: clamp(1.424rem, 5cqi, 1.5rem);
+  font-size: clamp(var(--size-lg), 5cqi, var(--size-xl));
 }
 
-h4 {
-  font-size: clamp(1.266rem, 5cqi, 1rem);
+/* h4 {
+  font-size: clamp(1.25rem, 5cqi, 1.5rem);
 }
 
 h5 {
   font-size: clamp(1.125rem, 5cqi, 1.25rem);
-}
+} */
 
 ul,
 li {
@@ -139,11 +196,12 @@ li {
 body {
   min-height: 100vh;
   margin: 0;
-  background-color: var(--color-bg);
+  background-color: var(--bg-default);
   /* paper-like grain over the background colour */
   background-image: url("./assets/noise.svg");
-  color: var(--color-text--dark);
+  color: var(--color-body--text);
   transition: background-color var(--transition), color var(--transition);
+
 }
 
 p,
@@ -154,21 +212,29 @@ a {
 /* A elements that don't have a class get default styles */
 a {
   text-decoration-skip-ink: auto;
-  color: var(--color-secondary);
+  color: var(--color-link);
   text-decoration: none;
 }
 
 a:hover,
 a:focus-visible {
-  color: var(--color-accent);
+  color: var(--color-link--hover);
+}
+
+/* text fields: one focus color everywhere */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 0.125rem solid var(--input-focus);
+  outline-offset: 0;
 }
 
 textarea,
 input {
-  color: var(--color-input-text);
+  color: var(--input-text);
 
   &::placeholder {
-    color: var(--color-input-text);
+    color: var(--input-text);
   }
 
 }
@@ -215,40 +281,104 @@ textarea:not([rows]) {
 
 /* This project only */
 
-/* shared button style; modules only add layout or a variant colour */
+/* shared button style, from the Figma "Button" component set;
+   modules only add layout. Variants below change colors only. */
 button,
 .btn {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 0.25rem;
-  padding: .7rem 1rem;
+  padding: 0.75rem 0.5rem;
   border: 0;
-  border-radius: 1rem;
-  background-color: var(--color-primary--light);
-  color: var(--color-btn-text);
-  font-size: var(--font-size-btn);
+  border-radius: var(--radius-button-control);
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  /* Figma: size/base on mobile and tablet, size/lg on desktop */
+  font-size: var(--size-base);
   font-weight: 700;
   line-height: 1.25;
   text-transform: capitalize;
 
-  &:where(:hover, :focus-visible) {
-    border-radius: 3rem;
+  @media (width >=65rem) {
+    font-size: var(--size-base);
   }
+
+  /* hover and keyboard focus change the fill, not the shape;
+     :where keeps the specificity low so component modules can still override */
+  &:where(:hover, :focus-visible):where(:not(:disabled)) {
+    background-color: var(--button-primary-bg-hover);
+  }
+}
+
+/* single-color icon in a button: size follows the button (20px, 28px on desktop),
+   color follows the button text through currentColor */
+.btn-icon {
+  flex: none;
+  inline-size: var(--size-base);
+  block-size: var(--size-base);
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+
 }
 
 /* links styled as buttons keep their text colour on hover and focus */
 a.btn {
-  color: var(--color-btn-text);
+  color: var(--button-primary-text);
 }
 
 /* outline variant: two classes so it wins over `a.btn` */
 button.btn--outline,
 .btn.btn--outline {
-  padding: 0.75rem 0.5rem;
-  border: 0.125rem solid var(--color-primary--light);
-  background-color: var(--color-bg);
-  color: var(--color-primary--light);
+  /* the 2px border is added to the padding of the other buttons: same outer size */
+  padding: calc(0.75rem - 0.125rem) calc(0.5rem - 0.125rem);
+  border: 0.125rem solid var(--button-outline-border);
+  background-color: var(--button-outline-bg);
+  color: var(--button-outline-text);
+
+  &:where(:hover, :focus-visible):where(:not(:disabled)) {
+    background-color: var(--button-outline-bg-hover);
+  }
+}
+
+/* secondary variant: light fill, slightly deeper on hover and focus */
+button.btn--secondary,
+.btn.btn--secondary {
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+
+  &:where(:hover, :focus-visible):where(:not(:disabled)) {
+    background-color: var(--button-secondary-bg-hover);
+  }
+}
+
+/* danger variant: red fill, darker on hover and focus */
+button.btn--danger,
+.btn.btn--danger {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+
+  &:where(:hover, :focus-visible):where(:not(:disabled)) {
+    background-color: var(--danger-bg-hover);
+  }
+}
+
+/* disabled state (any variant): native `disabled`, or aria-disabled on a .btn;
+   the hover fills above skip :disabled, and a link gets no pointer events below */
+button:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* a link cannot be disabled natively, so block the pointer too */
+.btn[aria-disabled="true"] {
+  pointer-events: none;
 }
 
 /* Clear button of search inputs: replace the browser's blue x */
@@ -260,7 +390,45 @@ input[type="search"]::-webkit-search-cancel-button {
   margin: 0;
   width: var(--close-icon-size);
   height: var(--close-icon-size);
-  background-color: var(--color-grey);
+  background-color: var(--color-searchClear--icon);
   mask: url("./assets/close.svg") center / contain no-repeat;
   cursor: pointer;
+}
+
+/* ===== Modal: the three Figma types share one box =====
+   Add `modal` and one variant class next to the module's own class.
+   Modules only keep layout (content, title sizes, actions). */
+.modal {
+  box-sizing: border-box;
+  inline-size: min(23.75rem, 100% - 2rem);
+  padding: 1.5rem;
+  border: 0.125rem solid var(--modal-border-color);
+  border-radius: var(--radius-modal);
+  background-color: var(--modal-bg);
+  /* paper-like grain over the background colour only */
+  background-image: url("./assets/noise.svg");
+  color: var(--color-modal--text);
+
+  &::backdrop {
+    background-color: var(--bg-overlay);
+    backdrop-filter: blur(var(--backdrop-blur));
+  }
+}
+
+/* danger: delete confirm, no border */
+.modal--danger {
+  --modal-bg: var(--color-modalDanger--bg);
+  border-width: 0;
+}
+
+/* default: pickup schedule and reschedule */
+.modal--default {
+  --modal-bg: var(--color-modalDefault--bg);
+  --modal-border-color: var(--color-modalDefault--border);
+}
+
+/* login required */
+.modal--login {
+  --modal-bg: var(--color-modalLogin--bg);
+  --modal-border-color: var(--color-modalLogin--border);
 }

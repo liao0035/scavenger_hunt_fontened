@@ -6,11 +6,11 @@ a.searchContainer {
   align-items: center;
   gap: 0.5rem;
   padding-block-end: .4rem;
-  border-block-end: 0.05rem solid var(--color-input-text);
-  color: var(--color-input-text);
+  border-block-end: 0.05rem solid var(--input-text);
+  color: var(--input-text);
   cursor: text;
 
   &:focus-visible {
-    border-color: var(--color-accent);
+    border-color: var(--color-searchEntry--focus);
   }
 }

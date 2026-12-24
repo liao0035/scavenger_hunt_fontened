@@ -1,5 +1,5 @@
 import styles from "./listingid.module.css";
-import { useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import { useEffect } from "react";
 // Context
 import { useListing } from "../context/listing.provider.jsx";
@@ -12,7 +12,7 @@ import LoginModal from "../components/loginmodal.jsx";
 
 export default function ListingId() {
   const { id } = useParams();
-  const { isLogin, loading: authLoading } = useAuth();
+  const { isLogin, hasLoggedOut, loading: authLoading } = useAuth();
   const { singleData, fetchListingById, loading, error } = useListing();
 
   useEffect(() => {
@@ -25,17 +25,22 @@ export default function ListingId() {
     return <Loader />;
   }
 
-  // guests must log in to view a listing
+  // guests must log in to view a listing; right after a logout go home instead
   if (!isLogin) {
-    return <LoginModal />;
+    return hasLoggedOut ? <Navigate to="/" replace /> : <LoginModal />;
   }
 
-  if (loading || !singleData) {
-    return <Loader />;
+  // a deleted (or never existing) listing answers 404
+  if (error?.status === 404) {
+    return <p className={styles.msg}>This List is gone.</p>;
   }
 
   if (error) {
     return <p>oops, something went wrong :{error.message}</p>;
+  }
+
+  if (loading || !singleData) {
+    return <Loader />;
   }
 
   return (

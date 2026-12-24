@@ -1,11 +1,6 @@
+/* box, colors and backdrop come from the global .modal / .modal--login */
 .dialog {
   margin: auto;
-  padding: 2rem;
-  border: 1px solid #ccc;
-  border-radius: 0.75rem;
-  /* same width and side gap as the delete dialog */
-  box-sizing: border-box;
-  inline-size: min(23.75rem, 100% - 2rem);
 }
 
 .dialog:modal {
@@ -13,8 +8,6 @@
 }
 
 .dialog::backdrop {
-  background-color: var(--color-backdrop);
-  backdrop-filter: blur(var(--backdrop-blur));
   overflow: hidden;
   overscroll-behavior: contain;
 }

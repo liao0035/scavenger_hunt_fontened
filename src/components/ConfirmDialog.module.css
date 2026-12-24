@@ -1,0 +1,29 @@
+/* box, colors and backdrop come from the global .modal / .modal--danger */
+.dialog {
+  text-align: center;
+
+  .title {
+    margin: 0 0 1.5rem;
+    font-size: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  .accent {
+    color: var(--danger-bg);
+  }
+
+  .text {
+    margin: 0 0 1rem;
+    font-size: var(--font-size-body);
+    font-weight: 700;
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  button {
+    flex: 1;
+  }
+}

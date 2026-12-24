@@ -1,33 +1,45 @@
+/* Figma "form": type=suggestion-form (the schedule-form inside the dark card) */
 .form {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1rem;
-  /* gap for "delete" btn */
-  padding-block-end: 1rem;
+  gap: 0.25rem;
 
   label {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: .5rem;
-
+    gap: 0.25rem;
+    color: var(--input-label);
+    font-size: var(--size-base);
+    font-weight: 500;
   }
 }
 
 .input {
-  border: .1rem solid var(--color-grey);
-  border-radius: .25rem;
-  background-color: var(--color-text--white);
-  color: var(--color-primary--dark);
-  padding-block: .8rem;
-  padding-inline: .5rem;
+  padding: 0.75rem 0.5rem;
+  border: 0.0625rem solid var(--input-outline);
+  border-radius: var(--radius-input);
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  font-size: var(--size-base);
+  font-weight: 500;
+  line-height: 1.3;
+  /* text, time and date fields share one height */
+  block-size: 3rem;
+  box-sizing: border-box;
 
-  &:focus {
-    outline: var(--color-accent);
+  &:focus-visible {
+    border-color: var(--input-focus);
   }
+}
 
-  &:valid {
-    border-color: var(--color-accent);
-  }
+/* no clock icon in the time field; the time can still be typed */
+.input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+/* 16px below the last field, as in the design */
+.submit {
+  margin-block-start: 0.75rem;
 }

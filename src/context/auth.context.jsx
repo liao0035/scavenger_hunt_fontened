@@ -7,6 +7,9 @@ function AuthProvider(props) {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
   const [location, setLocation] = useState(null);
+  // true from a logout until the app is back on the home page: pages that need
+  // a login send the user home instead of showing the login prompt
+  const [hasLoggedOut, setHasLoggedOut] = useState(false);
 
   useEffect(() => {
     checkAuth();
@@ -42,6 +45,7 @@ function AuthProvider(props) {
 
   function setAuth(_token) {
     document.cookie = `token=${_token}; path=/`;
+    setHasLoggedOut(false);
     setIsLogin(true);
     setToken(_token);
     try {
@@ -57,6 +61,7 @@ function AuthProvider(props) {
   function logout() {
     // same path as setAuth, or the cookie survives a logout on /listing/:id
     document.cookie = `token=; Max-Age=0; path=/`;
+    setHasLoggedOut(true);
     setToken(null);
     setIsLogin(false);
     setUser(null);
@@ -88,6 +93,8 @@ function AuthProvider(props) {
       {...props}
       value={{
         isLogin,
+        hasLoggedOut,
+        clearLoggedOut: () => setHasLoggedOut(false),
         token,
         loading,
         user,

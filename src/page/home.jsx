@@ -6,15 +6,19 @@ import styles from "./home.module.css";
 
 export default function Home() {
   const { allData, hasSearch } = useListing();
+  // the list can be stale after a pickup request: keep only what is still available
+  const availableData = allData.filter(
+    (item) => item.status === "AVAILABLE" && !item.declined,
+  );
   return (
     <div className={styles.main}>
       {!hasSearch ? (
         <h2 className={styles.msg}>Search for Item</h2>
-      ) : allData.length === 0 ? (
+      ) : availableData.length === 0 ? (
         <h2 className={styles.msg}>No results found</h2>
       ) : (
         <ul className={styles.cardList}>
-          {allData.map((item) => (
+          {availableData.map((item) => (
             <li key={item._id} className={styles.cardItem}>
               <ListingCard key={item._id} listing={item} />
             </li>

@@ -5,7 +5,7 @@
   margin-block: 1rem 2rem;
   padding-inline: 1rem;
 
-  @media only screen and (min-width: 65rem) {
+  @media (width >= 65rem) {
     padding-inline: 2rem;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
@@ -15,4 +15,12 @@
 .cardItem {
   display: flex;
   container-type: inline-size;
+}
+
+/* message page, e.g. "This List is gone." */
+.msg {
+  margin: 2rem 1rem;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
 }

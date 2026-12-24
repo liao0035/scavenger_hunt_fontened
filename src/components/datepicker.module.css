@@ -7,37 +7,56 @@
 
   /* the input box itself */
   :global(.MuiOutlinedInput-root) {
-    background-color: var(--color-text--white);
-    color: var(--color-primary--dark);
-    border-radius: 0.25rem;
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border-radius: var(--radius-input);
+    font-family: inherit;
+    font-size: var(--size-base);
+    font-weight: 500;
+    box-sizing: border-box;
+    block-size: 3rem;
   }
 
-  /* typed date text */
+  /* typed date text: 12px / 8px like the other inputs */
   :global(.MuiOutlinedInput-input) {
-    color: var(--color-primary--dark);
+    block-size: auto;
+    padding: 0.75rem 0.5rem;
+    color: var(--input-text);
+    line-height: 1.3;
   }
 
   /* outline (border) */
   :global(.MuiOutlinedInput-notchedOutline) {
-    border: 0.1rem solid var(--color-grey);
+    border: 0.0625rem solid var(--input-outline);
   }
 
-  /* outline on hover and focus */
-  :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline),
+  /* outline on hover, and the fixed focus color */
+  :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+    border-color: var(--color-field--border-hover);
+  }
+
   :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
-    border-color: var(--color-accent);
+    border-color: var(--input-focus);
   }
 
-  /* "Select date" label and calendar icon */
+  /* "Select date" label acts as the placeholder; sits inside the 12px / 8px padding */
   :global(.MuiInputLabel-root) {
-    color: var(--color-primary--light);
+    color: var(--input-placeholder);
+    font-family: inherit;
+    font-size: var(--size-base);
+    font-weight: 500;
+  }
+
+  :global(.MuiInputLabel-root:not(.MuiInputLabel-shrink)) {
+    transform: translate(0.5625rem, 0.75rem);
   }
 
   :global(.MuiInputLabel-root.Mui-focused) {
-    color: var(--color-accent);
+    color: var(--input-focus);
   }
 
-  :global(.MuiSvgIcon-root) {
-    color: var(--color-primary--dark);
+  /* no icon inside the field: the calendar button is hidden (a click on the field opens the picker) */
+  :global(.MuiInputAdornment-root) {
+    display: none;
   }
 }

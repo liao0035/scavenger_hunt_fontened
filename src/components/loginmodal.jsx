@@ -23,7 +23,7 @@ export default function LoginModal() {
   return (
     <dialog
       ref={dialogRef}
-      className={styles.dialog}
+      className={`modal modal--login ${styles.dialog}`}
       closedby="any"
       aria-labelledby="login-modal-title"
       onClose={() => nav("/")} // Esc / close button / click outside -> back home
