@@ -3,7 +3,7 @@
   text-align: center;
 
   .accent {
-    color: var(--danger-bg);
+    color: var(--button-danger-bg);
   }
 
   /* the content block is 16px from the button row in the design (12px gap + 4px) */

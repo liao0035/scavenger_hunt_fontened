@@ -36,9 +36,9 @@
   --button-outline-border: var(--navy-400);
   --button-outline-text: var(--navy-600);
   --button-outline-bg-hover: var(--navy-50);
-  --danger-bg: var(--red-200);
-  --danger-bg-hover: var(--red-300);
-  --danger-text: var(--neutral-0);
+  --button-danger-bg: var(--red-200);
+  --button-danger-bg-hover: var(--red-300);
+  --button-danger-text: var(--neutral-0);
 
   /* the three Figma modal types (Modal component set) */
   --color-modal--text: var(--navy-600);
@@ -357,11 +357,11 @@ button.btn--secondary,
 /* danger variant: red fill, darker on hover and focus */
 button.btn--danger,
 .btn.btn--danger {
-  background-color: var(--danger-bg);
-  color: var(--danger-text);
+  background-color: var(--button-danger-bg);
+  color: var(--button-danger-text);
 
   &:where(:hover, :focus-visible):where(:not(:disabled)) {
-    background-color: var(--danger-bg-hover);
+    background-color: var(--button-danger-bg-hover);
   }
 }
 
@@ -446,7 +446,7 @@ input[type="search"]::-webkit-search-cancel-button {
   display: flex;
   gap: 0.5rem;
 
-  > * {
+  >* {
     flex: 1;
     box-shadow: var(--shadow-button);
   }
