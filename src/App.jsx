@@ -9,7 +9,7 @@ function App() {
 
   // back on the home page after a logout: the redirect is done
   useEffect(() => {
-    if (hasLoggedOut && pathname === "/") clearLoggedOut();
+    if (hasLoggedOut && pathname === "/home") clearLoggedOut();
   }, [hasLoggedOut, pathname]);
 
   return (

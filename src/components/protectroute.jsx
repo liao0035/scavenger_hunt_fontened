@@ -12,7 +12,7 @@ export default function ProtectedRoute({ children }) {
   }
   if (!isLogin) {
     // after a logout the user goes home, otherwise to the login page
-    return <Navigate to={hasLoggedOut ? "/" : "/login"} replace />;
+    return <Navigate to={hasLoggedOut ? "/home" : "/login"} replace />;
     // with replace the user cannot use go back <
   }
   return children;

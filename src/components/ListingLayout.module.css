@@ -50,6 +50,8 @@
 
   h2 {
     margin: 0;
+    /* first letter of every word in the title is upper case */
+    text-transform: capitalize;
   }
 
   /* The title link covers the whole card */
@@ -82,7 +84,7 @@
 
   .status {
     color: var(--card-accent);
-    font-size: var(--size-lg);
+    font-size: var(--size-base);
     font-weight: 600;
   }
 
@@ -178,6 +180,12 @@
     transition:
       opacity 0.5s ease-out,
       translate 0.5s ease-out;
+
+    /* desktop: a row starts when the row above has finished (--row is set by
+       the home list); rows past the fourth start together, they are below the fold */
+    @media (width >=65rem) {
+      transition-delay: calc(min(var(--row, 0), 3) * 0.5s);
+    }
 
     @starting-style {
       opacity: 0;

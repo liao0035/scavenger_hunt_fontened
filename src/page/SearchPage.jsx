@@ -25,13 +25,13 @@ export default function SearchPage() {
 
   // go back to the previous page, or home if /search was opened directly
   function handleClose() {
-    if (location.key === "default") nav("/");
+    if (location.key === "default") nav("/home");
     else nav(-1);
   }
 
   // skip if the user already left while the results were loading
   function handleSubmitted() {
-    if (isMounted.current) nav("/");
+    if (isMounted.current) nav("/home");
   }
 
   return (

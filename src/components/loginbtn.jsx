@@ -20,7 +20,7 @@ export default function LoginBtn({ className }) {
 
   const handleLogout = () => {
     logout(); //logs the user out
-    nav("/"); //navigates to homepage
+    nav("/home"); //navigates to homepage
   };
 
   const handleLogIn = () => {

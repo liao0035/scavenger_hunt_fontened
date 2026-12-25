@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import "./colorTokens.css";
 import "./index.css";
 import App from "./App.jsx";
@@ -26,9 +26,10 @@ createRoot(document.getElementById("root")).render(
           <Routes>
             {/* path="/" this is the frame for entire project; like nav + footer */}
             <Route path="/" element={<App />}>
-              {/* / => shows <App> + <Home /> "bc of index" */}
-              {/* public: guests can browse the list */}
-              <Route index element={<Home />} />
+              {/* / => redirects to /home, the first page of the site */}
+              <Route index element={<Navigate to="/home" replace />} />
+              {/* /home => <App> + <Home />; public: guests can browse the list */}
+              <Route path="home" element={<Home />} />
               {/* /login =>  <App> + <Login /> */}
               {/* public route, but ListingId shows a login modal for guests */}
               <Route path="listing/:id" element={<ListingId />} />

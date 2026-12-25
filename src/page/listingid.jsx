@@ -27,7 +27,7 @@ export default function ListingId() {
 
   // guests must log in to view a listing; right after a logout go home instead
   if (!isLogin) {
-    return hasLoggedOut ? <Navigate to="/" replace /> : <LoginModal />;
+    return hasLoggedOut ? <Navigate to="/home" replace /> : <LoginModal />;
   }
 
   // a deleted (or never existing) listing answers 404

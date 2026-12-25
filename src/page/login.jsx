@@ -14,7 +14,7 @@ export default function Login() {
     if (searchParams.has("token")) {
       let token = searchParams.get("token");
       setAuth(token);
-      nav("/");
+      nav("/home");
       getMyLocation();
       return;
     }

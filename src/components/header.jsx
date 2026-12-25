@@ -66,7 +66,7 @@ export default function Header() {
           </button>
           <NavLink
             className={styles.logoContainer}
-            to="/"
+            to="/home"
             onClick={handleHomeClick}
           >
             <img className={styles.logo} src={logoDesktop} alt="" />
@@ -135,7 +135,7 @@ export default function Header() {
         <nav className={styles.menu}>
           <NavLink
             className={styles.menuLogo}
-            to="/"
+            to="/home"
             onClick={handleHomeClick}
             aria-label="Home"
           >
@@ -174,7 +174,7 @@ export default function Header() {
         <SearchPanelForm
           key={searchKey}
           // go home behind the panel, so closing it reveals the results
-          onSubmitStart={() => nav("/")}
+          onSubmitStart={() => nav("/home")}
           onSubmitted={closePanel}
         />
       </SideDrawer>

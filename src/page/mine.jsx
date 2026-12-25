@@ -30,9 +30,12 @@ export default function Mine() {
         {sortGroups(Object.entries(myListingList)).map(([groupKey, listings]) => (
           <Fragment key={groupKey}>
             <h3 className={styles.statusGroup}>{getGroupLabel(groupKey)}</h3>
-            <RevealList className={styles.cardList}>
+            <RevealList className={`card-grid ${styles.cardList}`}>
               {listings.map((listing) => (
-                <li key={listing._id} className={styles.cardItem}>
+                <li
+                  key={listing._id}
+                  className={`card-grid__item ${styles.cardItem}`}
+                >
                   <ListingCard listing={listing} />
                 </li>
               ))}

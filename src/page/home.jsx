@@ -21,9 +21,9 @@ export default function Home() {
       ) : availableData.length === 0 ? (
         <h2 className={styles.msg}>No results found</h2>
       ) : (
-        <ul className={styles.cardList}>
+        <ul className="card-grid">
           {availableData.map((item) => (
-            <li key={item._id} className={styles.cardItem}>
+            <li key={item._id} className="card-grid__item">
               <ListingCard key={item._id} listing={item} variant="summary" />
             </li>
           ))}
