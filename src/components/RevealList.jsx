@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * A `<ul>` that gets `data-revealed` the first time it scrolls into view.
- * Style the entrance in CSS with `:not([data-revealed])`; it only fires once,
- * so refetching the list later does not replay the animation.
+ * The entrance is styled in index.css (`.card-grid:not([data-revealed])`); it only
+ * fires once per mount, so refetching the list later does not replay it.
  */
 export default function RevealList({ className, children }) {
   const listRef = useRef(null);

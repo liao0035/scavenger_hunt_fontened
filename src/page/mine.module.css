@@ -21,30 +21,7 @@ section {
 
 }
 
-/* the grid itself is shared with the home list: .card-grid in index.css */
-
-/* entrance: the cards of a status group rise from below the first time the
-   group scrolls into view (see RevealList); no animation for reduced motion */
-@media (prefers-reduced-motion: no-preference) {
-  .cardItem {
-    transition:
-      opacity 0.5s ease-out,
-      translate 0.5s ease-out;
-  }
-
-  /* desktop: a row starts when the row above has finished (--row comes from
-     .card-grid__item in index.css); rows past the fourth start together */
-  @media (width >=65rem) {
-    .cardItem {
-      transition-delay: calc(min(var(--row), 3) * 0.5s);
-    }
-  }
-
-  .cardList:not([data-revealed]) .cardItem {
-    opacity: 0;
-    translate: 0 2rem;
-  }
-}
+/* the grid and its entrance are shared with the home list: .card-grid in index.css */
 
 .msg {
   text-align: center;

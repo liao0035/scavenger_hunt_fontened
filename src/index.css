@@ -501,11 +501,45 @@ input[type="search"]::-webkit-search-cancel-button {
 .card-grid__item {
   display: flex;
   container-type: inline-size;
+  /* how long a card takes to enter; the next row waits this long. Kept in a
+     variable because the build minifier rewrites `* 0.5s` into the invalid `/ 2s`. */
+  --enter-duration: 0.5s;
 
   /* Entrance stagger: cards in the same row start together, the next row
      follows. Browsers without sibling-index() keep --row at 0, so every card
      simply enters at once. */
   @supports (animation-delay: calc(sibling-index() * 1s)) {
     --row: round(down, calc((sibling-index() - 1) / var(--columns)), 1);
+  }
+}
+
+/* Entrance: a card rises from below (or only fades in when the user prefers
+   reduced motion) the first time its grid is on screen. RevealList sets
+   [data-revealed] on the grid; until then the cards wait invisible. */
+.card-grid:not([data-revealed]) > .card-grid__item {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-grid__item {
+    transition:
+      opacity var(--enter-duration) ease-out,
+      translate var(--enter-duration) ease-out;
+
+    /* desktop: a row starts when the row above has finished; rows past the
+       fourth start together, they are below the fold */
+    @media (width >=65rem) {
+      transition-delay: calc(min(var(--row), 3) * var(--enter-duration));
+    }
+  }
+
+  .card-grid:not([data-revealed]) > .card-grid__item {
+    translate: 0 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-grid__item {
+    transition: opacity var(--enter-duration) ease-out;
   }
 }

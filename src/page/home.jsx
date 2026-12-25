@@ -3,6 +3,7 @@ import { useListing } from "../context/listing.provider";
 // Components
 import ListingCard from "../components/listingcard";
 import Loader from "../components/loader";
+import RevealList from "../components/RevealList";
 import styles from "./home.module.css";
 
 export default function Home() {
@@ -21,13 +22,13 @@ export default function Home() {
       ) : availableData.length === 0 ? (
         <h2 className={styles.msg}>No results found</h2>
       ) : (
-        <ul className="card-grid">
+        <RevealList className="card-grid">
           {availableData.map((item) => (
             <li key={item._id} className="card-grid__item">
               <ListingCard key={item._id} listing={item} variant="summary" />
             </li>
           ))}
-        </ul>
+        </RevealList>
       )}
     </div>
   );

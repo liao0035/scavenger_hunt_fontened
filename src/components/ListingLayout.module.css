@@ -169,29 +169,6 @@
    base height but the wide tablet card keeps its own. */
 .summary {
   min-block-size: 0;
-
-
-
-
-
-  /* entrance: the card rises from below when it is first rendered;
-     skipped entirely when the user prefers reduced motion */
-  @media (prefers-reduced-motion: no-preference) {
-    transition:
-      opacity 0.5s ease-out,
-      translate 0.5s ease-out;
-
-    /* desktop: a row starts when the row above has finished (--row is set by
-       the home list); rows past the fourth start together, they are below the fold */
-    @media (width >=65rem) {
-      transition-delay: calc(min(var(--row, 0), 3) * 0.5s);
-    }
-
-    @starting-style {
-      opacity: 0;
-      translate: 0 2rem;
-    }
-  }
 }
 
 @media (width < 65rem) {
