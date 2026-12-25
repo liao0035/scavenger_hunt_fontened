@@ -18,7 +18,9 @@ function App() {
       <div hidden={pathname === "/search"}>
         <Header />
       </div>
-      <Outlet />
+      <main className="page">
+        <Outlet />
+      </main>
 
       {/* Outlet load home, about, searchListing, offerCarp, myListing    */}
     </>

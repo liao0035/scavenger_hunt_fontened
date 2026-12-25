@@ -7,7 +7,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.125rem 1rem;
+    padding: 1.125rem var(--page-margin);
   }
 
   .brand {
@@ -132,7 +132,7 @@
   }
 
   @media (width >= 65rem) {
-    padding: 0rem 2rem 0;
+    padding: 0rem var(--page-margin) 0;
 
     .container {
       gap: 2rem;

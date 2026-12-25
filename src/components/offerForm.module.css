@@ -1,8 +1,6 @@
 /* Figma "form": type=offer-form (vertical on mobile, horizontal from 37.5rem) */
 .formControl {
   box-sizing: border-box;
-  margin-inline: 1rem;
-  margin-block: 2rem;
   padding: 2.25rem 1.25rem;
   border-radius: var(--radius-form);
   box-shadow: var(--shadow);
@@ -19,14 +17,9 @@
   }
 
   @media (width >=37.5rem) {
-    /* 755px in the design; the margin on each side stays outside the box */
-    inline-size: min(47.1875rem, 100% - 2rem);
+    /* 755px in the design */
+    inline-size: min(47.1875rem, 100%);
     padding: 2.25rem 2.75rem;
-  }
-
-  @media (width >=65rem) {
-    margin-inline: 2rem;
-    inline-size: min(47.1875rem, 100% - 4rem);
   }
 }
 

@@ -1,14 +1,5 @@
-section {
-  padding-inline: 1rem;
-
-
-  @media (width >=65rem) {
-    padding-inline: 2rem;
-  }
-}
-
 .h2 {
-  margin-block: 1rem;
+  margin-block: 0 1rem;
   color: var(--color-heading);
 }
 
@@ -16,7 +7,6 @@ section {
 .statusGroup {
   color: var(--color-statusGroup--header);
   margin: 0;
-  padding-inline: .25rem;
   padding-block: 2rem .25rem;
 
 }

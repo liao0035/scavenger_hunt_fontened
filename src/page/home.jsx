@@ -13,7 +13,7 @@ export default function Home() {
     (item) => item.status === "AVAILABLE" && !item.declined,
   );
   return (
-    <div className={styles.main}>
+    <>
       {loading || (!hasSearch && !error) ? (
         // first visit, or the logo was clicked: wait for the fresh list
         <Loader />
@@ -30,6 +30,6 @@ export default function Home() {
           ))}
         </RevealList>
       )}
-    </div>
+    </>
   );
 }

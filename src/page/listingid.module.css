@@ -2,11 +2,8 @@
 .cardList {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  margin-block: 1rem 2rem;
-  padding-inline: 1rem;
 
-  @media (width >= 65rem) {
-    padding-inline: 2rem;
+  @media (width >=65rem) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
   }
@@ -19,7 +16,7 @@
 
 /* message page, e.g. "This List is gone." */
 .msg {
-  margin: 2rem 1rem;
+  margin-block: 2rem;
   text-align: center;
   font-size: 1.5rem;
   font-weight: 700;

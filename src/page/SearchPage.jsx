@@ -35,7 +35,7 @@ export default function SearchPage() {
   }
 
   return (
-    <main className={styles.page}>
+    <div>
       <div className={styles.closeRow}>
         <button
           type="button"
@@ -49,6 +49,6 @@ export default function SearchPage() {
       <div className={styles.content}>
         <SearchPanelForm inputRef={inputRef} onSubmitted={handleSubmitted} />
       </div>
-    </main>
+    </div>
   );
 }

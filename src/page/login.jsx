@@ -21,7 +21,7 @@ export default function Login() {
   }, []);
 
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       {/* if logged out show this */}
       {!isLogin && (
         <>
@@ -40,6 +40,6 @@ export default function Login() {
           <p>Welcome back, {user.name}</p>
         </>
       )}
-    </main>
+    </div>
   );
 }
