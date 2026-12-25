@@ -6,7 +6,6 @@
   flex-direction: column;
   box-sizing: border-box;
   inline-size: 100%;
-  min-block-size: 33.5rem;
   overflow: clip;
   border-radius: var(--radius-card);
   box-shadow: var(--shadow);
@@ -34,9 +33,6 @@
     padding: 0.75rem;
     overflow-wrap: anywhere;
 
-    h2 {
-      margin: 0;
-    }
 
     /* Figma text styles use auto line height; the h2 keeps the one from index.css */
     p {
@@ -50,6 +46,10 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+  }
+
+  h2 {
+    margin: 0;
   }
 
   /* The title link covers the whole card */
@@ -168,13 +168,9 @@
 .summary {
   min-block-size: 0;
 
-  .body {
-    padding-block: 1.5rem;
-  }
 
-  h2 {
-    font-size: var(--size-4xl);
-  }
+
+
 
   /* entrance: the card rises from below when it is first rendered;
      skipped entirely when the user prefers reduced motion */
@@ -191,7 +187,7 @@
 }
 
 @media (width < 65rem) {
-  @container (width >= 37.5rem) {
+  @container (width >=37.5rem) {
     .card {
       flex-direction: row;
       min-block-size: 21rem;

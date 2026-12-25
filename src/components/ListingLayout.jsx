@@ -42,9 +42,7 @@ export default function ListingLayout({
               listing.title
             )}
           </h2>
-          <p
-            className={`${styles.description} ${to ? styles.clamp : ""}`}
-          >
+          <p className={`${styles.description} ${to ? styles.clamp : ""}`}>
             {listing.description}
           </p>
           {statusText && <p className={styles.status}>{statusText}</p>}
